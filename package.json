@@ -1,6 +1,6 @@
 {
   "name": "@angular/ng-dev",
-  "version": "0.0.0-4a1065feb183b1c9892e8e93f5dc5329e54bc3ff",
+  "version": "0.0.0-5c9f913ba7435b1142d1aec18fbb937990c592ec",
   "type": "module",
   "private": true,
   "bin": "./bundles/cli.mjs",

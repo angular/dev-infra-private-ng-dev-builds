@@ -40846,7 +40846,7 @@ function fetchCommitsForRevisionRange(client, revisionRange) {
     if (entry.trim() === "") {
       return;
     }
-    const commit = parseCommitFromGitLog(santizeCommitMessage(entry));
+    const commit = parseCommitFromGitLog(sanitizeCommitMessage(entry));
     if (commit.isRevert) {
       commits.delete(commit.originalHeader.match(/^revert:? "(.*)"/i)?.[1] || "");
     } else {
@@ -40855,8 +40855,8 @@ function fetchCommitsForRevisionRange(client, revisionRange) {
   });
   return Array.from(commits.values()).reverse();
 }
-function santizeCommitMessage(content) {
-  return content.replace(/ (@[A-z0-9]+) /g, " `$1` ");
+function sanitizeCommitMessage(content) {
+  return content.replace(/(^|\s)(@[A-Za-z0-9-]+)(?=\s|$|[.,!?;:"')])/g, "$1`$2`");
 }
 
 // ng-dev/release/notes/changelog.js
@@ -42875,7 +42875,7 @@ var actions = [
 // ng-dev/utils/version-check.js
 import * as path6 from "path";
 import * as fs4 from "fs";
-var localVersion = `0.0.0-4a1065feb183b1c9892e8e93f5dc5329e54bc3ff`;
+var localVersion = `0.0.0-5c9f913ba7435b1142d1aec18fbb937990c592ec`;
 var verified = false;
 async function ngDevVersionMiddleware() {
   if (verified) {
@@ -43734,7 +43734,7 @@ function sanitizeErrorForMarkdownTable(error62) {
   if (!error62) {
     return "";
   }
-  return error62.replace(/\r?\n/g, " ").replace(/\|/g, "\\|").replace(/`/g, "'");
+  return error62.replace(/\r?\n/g, " ").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/`/g, "'");
 }
 
 // github-actions/release/publish/lib/publish-ci.js
