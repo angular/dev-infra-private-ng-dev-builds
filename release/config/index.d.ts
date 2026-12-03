@@ -13,8 +13,13 @@ export interface NpmPackage {
     };
     snapshotRepo?: string;
 }
+export declare const EXIT_GATE_PROJECT_NAME_REGEX: RegExp;
+export interface ExitGateConfig {
+    projectName: string;
+}
 export interface ReleaseConfig {
     publishRegistry?: string;
+    exitGate?: ExitGateConfig;
     representativeNpmPackage: string;
     npmPackages: NpmPackage[];
     buildPackages: () => Promise<BuiltPackage[] | null>;

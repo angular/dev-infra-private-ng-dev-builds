@@ -3,7 +3,7 @@ import { ReleaseConfig } from '../config/index.js';
 import { AuthenticatedGitClient } from '../../utils/git/authenticated-git-client.js';
 export interface ReleaseRecoverCiPublishToolOptions {
     dryRun?: boolean;
-    publishRegistry?: string;
+    exitGateProject?: string;
 }
 export declare class ReleaseRecoverCiPublishTool {
     private git;
@@ -13,5 +13,5 @@ export declare class ReleaseRecoverCiPublishTool {
     private options;
     constructor(git: AuthenticatedGitClient, releaseConfig: ReleaseConfig, githubConfig: GithubConfig, runId: number, options?: ReleaseRecoverCiPublishToolOptions);
     run(): Promise<void>;
-    private _verifyNpmLoginState;
+    private _verifyGcloudAdcState;
 }

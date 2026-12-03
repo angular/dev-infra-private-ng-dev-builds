@@ -8,6 +8,7 @@ export declare enum CompletionState {
 }
 export interface ReleaseToolFlags {
     publishRegistry?: string;
+    exitGateProject?: string;
     stageOnly?: boolean;
 }
 export declare class ReleaseTool {
@@ -25,5 +26,5 @@ export declare class ReleaseTool {
     private _verifyInReleaseMergeMode;
     private _verifyNoShallowRepository;
     private _verifyRunningFromNextBranch;
-    private _verifyNpmLoginState;
+    private _verifyPublishAuthState;
 }

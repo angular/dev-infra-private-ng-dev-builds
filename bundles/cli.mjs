@@ -47,10 +47,11 @@ import {
   resolveYarnScriptForProject,
   targetLabels,
   types
-} from "./chunk-J2FF75LQ.mjs";
+} from "./chunk-HS3QRN4J.mjs";
 import {
   ChildProcess,
   ConfigValidationError,
+  EXIT_GATE_PROJECT_NAME_REGEX,
   Log,
   assertValidCaretakerConfig,
   assertValidGithubConfig,
@@ -69,11 +70,12 @@ import {
   red,
   resolveSafeExecutable,
   runParserWithCompletedFunctions,
+  sanitizeEnvironmentPath,
   sanitizeProcessEnvironmentPath,
   supports_color_exports,
   underline,
   yellow
-} from "./chunk-DRPSWF72.mjs";
+} from "./chunk-ZFIREXTK.mjs";
 import {
   CommitParser
 } from "./chunk-4JVJUM7F.mjs";
@@ -5536,42 +5538,42 @@ var require_queue = __commonJS({
       queue.drained = drained;
       return queue;
       function push(value) {
-        var p = new Promise(function(resolve10, reject) {
+        var p = new Promise(function(resolve12, reject) {
           pushCb(value, function(err, result) {
             if (err) {
               reject(err);
               return;
             }
-            resolve10(result);
+            resolve12(result);
           });
         });
         p.catch(noop);
         return p;
       }
       function unshift(value) {
-        var p = new Promise(function(resolve10, reject) {
+        var p = new Promise(function(resolve12, reject) {
           unshiftCb(value, function(err, result) {
             if (err) {
               reject(err);
               return;
             }
-            resolve10(result);
+            resolve12(result);
           });
         });
         p.catch(noop);
         return p;
       }
       function drained() {
-        var p = new Promise(function(resolve10) {
+        var p = new Promise(function(resolve12) {
           process.nextTick(function() {
             if (queue.idle()) {
-              resolve10();
+              resolve12();
             } else {
               var previousDrain = queue.drain;
               queue.drain = function() {
                 if (typeof previousDrain === "function")
                   previousDrain();
-                resolve10();
+                resolve12();
                 queue.drain = previousDrain;
               };
             }
@@ -6057,9 +6059,9 @@ var require_stream3 = __commonJS({
         });
       }
       _getStat(filepath) {
-        return new Promise((resolve10, reject) => {
+        return new Promise((resolve12, reject) => {
           this._stat(filepath, this._fsStatSettings, (error62, stats) => {
-            return error62 === null ? resolve10(stats) : reject(error62);
+            return error62 === null ? resolve12(stats) : reject(error62);
           });
         });
       }
@@ -6083,10 +6085,10 @@ var require_async5 = __commonJS({
         this._readerStream = new stream_1.default(this._settings);
       }
       dynamic(root, options) {
-        return new Promise((resolve10, reject) => {
+        return new Promise((resolve12, reject) => {
           this._walkAsync(root, options, (error62, entries) => {
             if (error62 === null) {
-              resolve10(entries);
+              resolve12(entries);
             } else {
               reject(error62);
             }
@@ -6096,10 +6098,10 @@ var require_async5 = __commonJS({
       async static(patterns, options) {
         const entries = [];
         const stream = this._readerStream.static(patterns, options);
-        return new Promise((resolve10, reject) => {
+        return new Promise((resolve12, reject) => {
           stream.once("error", reject);
           stream.on("data", (entry) => entries.push(entry));
-          stream.once("end", () => resolve10(entries));
+          stream.once("end", () => resolve12(entries));
         });
       }
     };
@@ -9152,10 +9154,10 @@ var require_folder_hash = __commonJS({
         return promise2.catch((err) => {
           if (err.code && (err.code === "EMFILE" || err.code === "ENFILE")) {
             log.queue(`queued ${dirname7}/${name} because of ${err.code}`);
-            const promise3 = new Promise((resolve10, reject) => {
+            const promise3 = new Promise((resolve12, reject) => {
               queue.push(() => {
                 log.queue(`Will processs queued ${dirname7}/${name}`);
-                return hashElementPromise(stats, dirname7, options, isRootElement).then((ok) => resolve10(ok)).catch((err2) => reject(err2));
+                return hashElementPromise(stats, dirname7, options, isRootElement).then((ok) => resolve12(ok)).catch((err2) => reject(err2));
               });
             });
             if (queueTimer === void 0) {
@@ -9199,7 +9201,7 @@ var require_folder_hash = __commonJS({
         } else if (ignore(name, filePath, options.files)) {
           return Promise.resolve(void 0);
         }
-        return new Promise((resolve10, reject) => {
+        return new Promise((resolve12, reject) => {
           try {
             const hash2 = crypto.createHash(options.algo, options.algoOptions);
             if (options.files.ignoreBasename || options.ignoreBasenameOnce || isRootElement && options.files.ignoreRootName) {
@@ -9215,7 +9217,7 @@ var require_folder_hash = __commonJS({
             f.pipe(hash2, { end: false });
             f.on("end", () => {
               const hashedFile = new HashedFile(name, hash2, options.encoding);
-              return resolve10(hashedFile);
+              return resolve12(hashedFile);
             });
           } catch (ex) {
             return reject(ex);
@@ -11142,33 +11144,33 @@ var uncHost = (p) => {
   return h !== -1 && host !== void 0 && host !== "" && host !== GLOBSTAR && share !== void 0 && share !== "" && share !== GLOBSTAR ? h : -1;
 };
 var walkable = (p, dot) => !isDots(p) && (dot || !p.startsWith("."));
-var dotPortion = (f, start, end, dot, sep3) => {
+var dotPortion = (f, start, end, dot, sep4) => {
   for (let k = start; k < end; ) {
     if (f.charCodeAt(k) === 46) {
       if (!dot)
         return true;
       const n = f.charCodeAt(k + 1) === 46 ? k + 2 : k + 1;
-      if (n >= end || isSep(f.charCodeAt(n), sep3))
+      if (n >= end || isSep(f.charCodeAt(n), sep4))
         return true;
     }
-    const s = nextSep(f, k, sep3);
+    const s = nextSep(f, k, sep4);
     if (s === -1)
       return false;
     k = s + 1;
-    while (k < end && isSep(f.charCodeAt(k), sep3))
+    while (k < end && isSep(f.charCodeAt(k), sep4))
       k++;
   }
   return false;
 };
-var isSep = (c, sep3) => sep3 === "/" ? c === 47 : sep3 === "\\" ? c === 92 : c === 47 || c === 92;
-var nextSep = (f, from, sep3) => {
-  if (sep3 !== "both")
-    return f.indexOf(sep3, from);
+var isSep = (c, sep4) => sep4 === "/" ? c === 47 : sep4 === "\\" ? c === 92 : c === 47 || c === 92;
+var nextSep = (f, from, sep4) => {
+  if (sep4 !== "both")
+    return f.indexOf(sep4, from);
   const s = f.indexOf("/", from);
   const b = f.indexOf("\\", from);
   return s === -1 ? b : b === -1 ? s : Math.min(s, b);
 };
-var lastSep = (f, from, sep3) => sep3 !== "both" ? f.lastIndexOf(sep3, from) : Math.max(f.lastIndexOf("/", from), f.lastIndexOf("\\", from));
+var lastSep = (f, from, sep4) => sep4 !== "both" ? f.lastIndexOf(sep4, from) : Math.max(f.lastIndexOf("/", from), f.lastIndexOf("\\", from));
 var PENDING = {};
 var Minimatch = class {
   options;
@@ -11546,7 +11548,7 @@ var Minimatch = class {
   // level 2, this is only known if none of them are `.` or `..`, so
   // that the path does not change when it is resolved.
   #canMatch(f) {
-    const sep3 = !this.isWindows || !f.includes("\\") ? "/" : f.includes("/") ? "both" : "\\";
+    const sep4 = !this.isWindows || !f.includes("\\") ? "/" : f.includes("/") ? "both" : "\\";
     let ends = this.#endCheck ? 0 : -1;
     let last = "";
     let lastStart = 0;
@@ -11559,14 +11561,14 @@ var Minimatch = class {
         const p = row[row.length - 1];
         let end = ends !== -1 && this.#endRows[r] && p !== GLOBSTAR;
         if (end && ends === 0) {
-          const i = lastSep(f, f.length, sep3);
+          const i = lastSep(f, f.length, sep4);
           lastStart = i + 1;
           last = f.slice(lastStart);
           if (last === "" && i >= 0) {
             let j = i;
-            while (j > 0 && isSep(f.charCodeAt(j - 1), sep3))
+            while (j > 0 && isSep(f.charCodeAt(j - 1), sep4))
               j--;
-            prevStart = j === 0 ? 0 : lastSep(f, j - 1, sep3) + 1;
+            prevStart = j === 0 ? 0 : lastSep(f, j - 1, sep4) + 1;
             prev = f.slice(prevStart, j);
           }
           const resolves = this.#level2 && (isDots(last) || last === "" && prev !== void 0 && isDots(prev));
@@ -11594,15 +11596,15 @@ var Minimatch = class {
         if (shape === "base" && end)
           return "yes";
         if (shape === "tail" && end) {
-          if (this.#level2 && dotPortion(f, 0, tailStart, true, sep3)) {
+          if (this.#level2 && dotPortion(f, 0, tailStart, true, sep4)) {
             return "maybe";
           }
-          if (!dotPortion(f, 0, tailStart, dot, sep3))
+          if (!dotPortion(f, 0, tailStart, dot, sep4))
             return "yes";
           continue;
         }
         if (shape === "mid" || shape === "head") {
-          const m = this.#walk(f, row, shape === "head", dot, sep3);
+          const m = this.#walk(f, row, shape === "head", dot, sep4);
           if (m !== "no")
             return m;
           continue;
@@ -11658,19 +11660,19 @@ var Minimatch = class {
   // it must be able to walk the portions before that one, and there
   // must be a portion after it, which the ** after it can walk. At
   // level 2, this is only known if no portion is `.` or `..`.
-  #walk(f, row, head, dot, sep3) {
-    if (this.#level2 && dotPortion(f, 0, f.length, true, sep3))
+  #walk(f, row, head, dot, sep4) {
+    if (this.#level2 && dotPortion(f, 0, f.length, true, sep4))
       return "maybe";
     const x = row[head ? 0 : 1];
     let s = 0;
-    for (let e = nextSep(f, s, sep3); e !== -1; e = nextSep(f, s, sep3)) {
+    for (let e = nextSep(f, s, sep4); e !== -1; e = nextSep(f, s, sep4)) {
       let next = e + 1;
-      while (next < f.length && isSep(f.charCodeAt(next), sep3))
+      while (next < f.length && isSep(f.charCodeAt(next), sep4))
         next++;
       const hit = typeof x === "string" ? e - s === x.length && f.startsWith(x, s) : e > s && x.testUnchecked(f.slice(s, e));
-      if (hit && !dotPortion(f, next, f.length, dot, sep3))
+      if (hit && !dotPortion(f, next, f.length, dot, sep4))
         return "yes";
-      if (head || dotPortion(f, s, next, dot, sep3))
+      if (head || dotPortion(f, s, next, dot, sep4))
         return "no";
       s = next;
     }
@@ -14149,7 +14151,7 @@ async function exitCode(process2) {
   if (process2.exitCode !== null) {
     return process2.exitCode;
   }
-  return new Promise((resolve10) => process2.once("close", resolve10));
+  return new Promise((resolve12) => process2.once("close", resolve12));
 }
 async function catchProcessError(process2) {
   let error62 = new Error("Process exited with non-zero code");
@@ -16348,7 +16350,7 @@ async function getActiveFormatters() {
 // ng-dev/format/run-commands-parallel.js
 var AVAILABLE_THREADS = Math.max(Math.min(cpus().length, 8) - 1, 1);
 function runFormatterInParallel(allFiles, action) {
-  return new Promise(async (resolve10) => {
+  return new Promise(async (resolve12) => {
     const formatters = await getActiveFormatters();
     const failures = [];
     const pendingCommands = [];
@@ -16356,7 +16358,7 @@ function runFormatterInParallel(allFiles, action) {
       pendingCommands.push(...multimatch.call(void 0, allFiles, formatter.getFileMatcher(), { dot: true }).map((file2) => ({ formatter, file: file2 })));
     }
     if (pendingCommands.length === 0) {
-      return resolve10(false);
+      return resolve12(false);
     }
     switch (action) {
       case "format":
@@ -16400,7 +16402,7 @@ function runFormatterInParallel(allFiles, action) {
         threads[thread] = false;
         if (threads.every((active) => !active)) {
           progressBar.stop();
-          resolve10(failures);
+          resolve12(failures);
         }
       });
       threads[thread] = true;
@@ -16768,19 +16770,26 @@ import { fileURLToPath } from "url";
 import childProcess from "child_process";
 var BuildWorker = class {
   static async invokeBuild() {
-    return new Promise((resolve10) => {
+    return new Promise((resolve12) => {
       const env = { ...process.env };
       delete env["GITHUB_TOKEN"];
       delete env["TOKEN"];
       delete env["GH_TOKEN"];
       delete env["SNAPSHOT_BUILDS_GITHUB_TOKEN"];
+      delete env["WOMBOT_TOKEN"];
+      delete env["GOOGLE_APPLICATION_CREDENTIALS"];
+      delete env["CLOUDSDK_AUTH_ACCESS_TOKEN"];
+      delete env["GOOGLE_OAUTH_ACCESS_TOKEN"];
+      delete env["EXIT_GATE_AR_TOKEN"];
+      delete env["ACTIONS_ID_TOKEN_REQUEST_TOKEN"];
+      delete env["ACTIONS_ID_TOKEN_REQUEST_URL"];
       const buildProcess = childProcess.fork(getBuildWorkerScriptPath(), {
         stdio: ["inherit", 2, 2, "ipc"],
         env
       });
       let builtPackages = null;
       buildProcess.on("message", (buildResponse) => builtPackages = buildResponse);
-      buildProcess.on("exit", () => resolve10(builtPackages));
+      buildProcess.on("exit", () => resolve12(builtPackages));
     });
   }
 };
@@ -22024,7 +22033,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack, resolve10) {
+function isRecursive(inst, stack, resolve12) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -22034,7 +22043,7 @@ function isRecursive(inst, stack, resolve10) {
   let result = NONE;
   const check2 = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack, resolve10);
+      const answer = isRecursive(child, stack, resolve12);
       if (answer > result)
         result = answer;
     }
@@ -22045,7 +22054,7 @@ function isRecursive(inst, stack, resolve10) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve10) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve12) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -22108,7 +22117,7 @@ function isRecursive(inst, stack, resolve10) {
       check2(def.output);
       break;
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve10 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve12 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
       break;
     }
@@ -39996,8 +40005,8 @@ ejs.promiseImpl = new Function("return this;")().Promise;
 ejs.resolveInclude = function(name, filename, isDir) {
   let dirname7 = path5.dirname;
   let extname2 = path5.extname;
-  let resolve10 = path5.resolve;
-  let includePath = resolve10(isDir ? filename : dirname7(filename), name);
+  let resolve12 = path5.resolve;
+  let includePath = resolve12(isDir ? filename : dirname7(filename), name);
   let ext3 = extname2(name);
   if (!ext3) {
     includePath += ".ejs";
@@ -40072,10 +40081,10 @@ function tryHandleCache(options, data, cb) {
   let result;
   if (!cb) {
     if (typeof ejs.promiseImpl == "function") {
-      return new ejs.promiseImpl(function(resolve10, reject) {
+      return new ejs.promiseImpl(function(resolve12, reject) {
         try {
           result = handleCache(options)(data);
-          resolve10(result);
+          resolve12(result);
         } catch (err) {
           reject(err);
         }
@@ -41071,10 +41080,10 @@ var import_semver6 = __toESM(require_semver());
 var ReadBufferFromStdinError = class extends Error {
 };
 function readBufferFromStdinUntilClosed(input2 = process.stdin) {
-  return new Promise((resolve10, reject) => {
+  return new Promise((resolve12, reject) => {
     const data = [];
     input2.on("data", (chunk) => data.push(chunk));
-    input2.on("end", () => resolve10(Buffer.concat(data)));
+    input2.on("end", () => resolve12(Buffer.concat(data)));
     input2.on("error", () => reject(new ReadBufferFromStdinError()));
     input2.on("timeout", () => reject(new ReadBufferFromStdinError("Unexpected timeout")));
   });
@@ -41107,22 +41116,262 @@ var ReleasePrecheckCommandModule = {
   describe: false
 };
 
+// ng-dev/release/versioning/exit-gate.js
+var import_semver7 = __toESM(require_semver());
+import { execFile } from "node:child_process";
+import { resolve as resolve5 } from "node:path";
+var EXIT_GATE_GCP_PROJECT = "oss-exit-gate-prod";
+var EXIT_GATE_AR_HOST = "us-npm.pkg.dev";
+var EXIT_GATE_MANIFEST_BUCKET = "oss-exit-gate-prod-projects-bucket";
+var PUBLIC_NPM_REGISTRY_URL = "https://registry.npmjs.org/";
+var ALLOWED_NPM_DIST_TAG_REGEX = /^(?:latest|next|do-not-use-exceptional-minor|v\d+-lts)$/;
+var MANIFEST_FILE_NAME_REGEX = /^[a-zA-Z0-9._-]+\.json$/;
+var AUTH_TOKEN_ENV_VAR_NAME_REGEX = /^[A-Z_][A-Z0-9_]*$/;
+var COMMIT_SHA_REGEX = /^[0-9a-fA-F]{7,40}$/;
+var SINGLE_LINE_NO_WHITESPACE_REGEX = /^[^\s\r\n]+$/;
+var GLOB_CHAR_REGEX = /[*?[\]]/;
+var SCOPED_NPM_PACKAGE_NAME_REGEX = /^(@[a-z0-9-~][a-z0-9-._~]*)\/([a-z0-9-~][a-z0-9-._~]*)$/;
+var UNSCOPED_NPM_PACKAGE_NAME_REGEX = /^[a-z0-9-~][a-z0-9-._~]*$/;
+var MAX_NPM_PACKAGE_NAME_LENGTH = 214;
+var GCLOUD_NOT_FOUND_ERROR_MESSAGE = 'Failed to execute "gcloud". Please ensure the Google Cloud SDK is installed and available in your PATH.';
+function assertValidExitGateProject(projectName) {
+  if (typeof projectName !== "string" || !EXIT_GATE_PROJECT_NAME_REGEX.test(projectName)) {
+    throw new Error(`Invalid OSS Exit Gate project name "${String(projectName)}". Expected a project name matching ${EXIT_GATE_PROJECT_NAME_REGEX}.`);
+  }
+  return projectName;
+}
+function assertValidNpmDistTag(distTag) {
+  if (typeof distTag !== "string" || !ALLOWED_NPM_DIST_TAG_REGEX.test(distTag)) {
+    throw new Error(`Invalid NPM dist-tag "${String(distTag)}". Expected a dist-tag matching ${ALLOWED_NPM_DIST_TAG_REGEX}.`);
+  }
+}
+function getExitGateArRepositoryName(projectName) {
+  const validProject = assertValidExitGateProject(projectName);
+  return `${validProject}--npm`;
+}
+function getExitGateArRegistryUrl(projectName) {
+  return `https://${EXIT_GATE_AR_HOST}/${EXIT_GATE_GCP_PROJECT}/${getExitGateArRepositoryName(projectName)}/`;
+}
+function getExitGateManifestGcsUri(projectName, manifestFileName) {
+  const validProject = assertValidExitGateProject(projectName);
+  if (typeof manifestFileName !== "string" || !MANIFEST_FILE_NAME_REGEX.test(manifestFileName) || manifestFileName.includes("..")) {
+    throw new Error(`Invalid Exit Gate manifest file name "${String(manifestFileName)}". Expected a flat JSON file name matching ${MANIFEST_FILE_NAME_REGEX} without "..".`);
+  }
+  return `gs://${EXIT_GATE_MANIFEST_BUCKET}/${validProject}/npm/manifests/${manifestFileName}`;
+}
+function buildExitGateNpmrcContent(projectName, authTokenEnvVarName = "EXIT_GATE_AR_TOKEN") {
+  if (typeof authTokenEnvVarName !== "string" || !AUTH_TOKEN_ENV_VAR_NAME_REGEX.test(authTokenEnvVarName)) {
+    throw new Error(`Invalid auth token environment variable name "${String(authTokenEnvVarName)}". Expected an identifier matching ${AUTH_TOKEN_ENV_VAR_NAME_REGEX}.`);
+  }
+  const repoPath = `${EXIT_GATE_AR_HOST}/${EXIT_GATE_GCP_PROJECT}/${getExitGateArRepositoryName(projectName)}/`;
+  return [
+    `registry=https://${repoPath}`,
+    `//${repoPath}:_authToken=\${${authTokenEnvVarName}}`,
+    `provenance=false`
+  ].join("\n") + "\n";
+}
+function buildIsolatedNpmEnv(options) {
+  const baseEnv = options.baseEnv ?? process.env;
+  const env = {};
+  for (const [key, value] of Object.entries(baseEnv)) {
+    if (value !== void 0 && !/^npm_config_/i.test(key)) {
+      env[key] = value;
+    }
+  }
+  env["NPM_CONFIG_USERCONFIG"] = options.userconfigPath;
+  if (options.globalconfigPath !== void 0) {
+    env["NPM_CONFIG_GLOBALCONFIG"] = options.globalconfigPath;
+  }
+  if (options.cacheDir !== void 0) {
+    env["NPM_CONFIG_CACHE"] = options.cacheDir;
+  }
+  if (options.extraEnv !== void 0) {
+    for (const [key, value] of Object.entries(options.extraEnv)) {
+      if (value !== void 0) {
+        env[key] = value;
+      }
+    }
+  }
+  return env;
+}
+function splitNpmPackageName(packageName) {
+  if (typeof packageName !== "string" || packageName.length === 0 || packageName.length > MAX_NPM_PACKAGE_NAME_LENGTH || packageName.includes("..")) {
+    throw new Error(`Invalid NPM package name "${String(packageName)}" for Exit Gate manifest.`);
+  }
+  if (packageName.startsWith("@")) {
+    const match3 = SCOPED_NPM_PACKAGE_NAME_REGEX.exec(packageName);
+    if (!match3) {
+      throw new Error(`Invalid NPM package name "${packageName}" for Exit Gate manifest.`);
+    }
+    return { namespace: match3[1], name: match3[2] };
+  }
+  if (!UNSCOPED_NPM_PACKAGE_NAME_REGEX.test(packageName)) {
+    throw new Error(`Invalid NPM package name "${packageName}" for Exit Gate manifest.`);
+  }
+  return { name: packageName };
+}
+function createExitGateManifest(npmDistTag, packages) {
+  assertValidNpmDistTag(npmDistTag);
+  if (!Array.isArray(packages) || packages.length === 0) {
+    throw new Error("Exit Gate publishing manifest requires at least one package.");
+  }
+  const seenPackageNames = /* @__PURE__ */ new Set();
+  const groupsByNamespace = /* @__PURE__ */ new Map();
+  for (const pkg of packages) {
+    if (pkg === null || typeof pkg !== "object") {
+      throw new Error("Invalid package entry provided for Exit Gate publishing manifest.");
+    }
+    const { namespace, name } = splitNpmPackageName(pkg.name);
+    if (seenPackageNames.has(pkg.name)) {
+      throw new Error(`Duplicate package "${pkg.name}" in Exit Gate publishing manifest.`);
+    }
+    seenPackageNames.add(pkg.name);
+    const parsedVersion = typeof pkg.version === "string" ? import_semver7.default.parse(pkg.version) : null;
+    if (parsedVersion === null || parsedVersion.format() !== pkg.version) {
+      throw new Error(`Invalid SemVer version "${String(pkg.version)}" for package "${pkg.name}" in Exit Gate manifest.`);
+    }
+    let group = groupsByNamespace.get(namespace);
+    if (group === void 0) {
+      group = namespace !== void 0 ? { namespace, packages: [] } : { packages: [] };
+      groupsByNamespace.set(namespace, group);
+    }
+    group.packages.push({ name, version: pkg.version });
+  }
+  return {
+    publish_all: false,
+    publishing_groups: Array.from(groupsByNamespace.values()),
+    registry_config: {
+      npm: {
+        tags: [npmDistTag]
+      }
+    }
+  };
+}
+function createManifestFileName(version2, sha, timestamp = Date.now()) {
+  const parsed = typeof version2 === "string" ? import_semver7.default.parse(version2) : null;
+  if (!parsed) {
+    throw new Error(`Invalid SemVer version "${String(version2)}" provided for Exit Gate manifest file name.`);
+  }
+  if (typeof sha !== "string" || !COMMIT_SHA_REGEX.test(sha)) {
+    throw new Error(`Invalid commit SHA "${String(sha)}" provided for Exit Gate manifest file name. Expected a 7-40 character hexadecimal SHA.`);
+  }
+  if (typeof timestamp !== "number" || !Number.isSafeInteger(timestamp) || timestamp < 0) {
+    throw new Error(`Invalid timestamp "${String(timestamp)}" provided for Exit Gate manifest file name. Expected a non-negative integer.`);
+  }
+  return `manifest-${parsed.format()}-${sha.slice(0, 8)}-${timestamp}.json`;
+}
+var ExitGateCommand = class {
+  static _execGcloudForToken(args) {
+    const env = sanitizeEnvironmentPath(process.env, getExcludedDirsForCwd());
+    return new Promise((resolvePromise, rejectPromise) => {
+      execFile("gcloud", args, { encoding: "utf8", shell: false, env }, (error62, stdout) => {
+        if (error62) {
+          rejectPromise(error62);
+          return;
+        }
+        resolvePromise(stdout);
+      });
+    });
+  }
+  static async getAccessToken(options = {}) {
+    const args = options.useApplicationDefault ? ["auth", "application-default", "print-access-token", "--quiet"] : ["auth", "print-access-token", "--quiet"];
+    let rawOutput;
+    try {
+      rawOutput = await this._execGcloudForToken(args);
+    } catch (error62) {
+      if (isEnoentError(error62)) {
+        throw new Error(GCLOUD_NOT_FOUND_ERROR_MESSAGE);
+      }
+      const authMode = options.useApplicationDefault ? "application-default " : "";
+      const rawCode = error62 !== null && typeof error62 === "object" && "code" in error62 ? error62.code : void 0;
+      const errorCode = typeof rawCode === "number" || typeof rawCode === "string" && rawCode !== "" ? ` (code: ${String(rawCode)})` : "";
+      throw new Error(`Failed to obtain GCP access token via "gcloud auth ${authMode}print-access-token"${errorCode}.`);
+    }
+    const token = rawOutput.trim();
+    if (!SINGLE_LINE_NO_WHITESPACE_REGEX.test(token)) {
+      throw new Error('Received an empty or malformed access token from "gcloud". Expected a single-line non-empty token without whitespace.');
+    }
+    options.maskSecret?.(token);
+    return token;
+  }
+  static async checkAdcAuthenticated() {
+    try {
+      await this.getAccessToken({ useApplicationDefault: true });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  static async startInteractiveAdcLogin() {
+    try {
+      await ChildProcess.spawnInteractive("gcloud", ["auth", "application-default", "login"]);
+    } catch (error62) {
+      if (isEnoentError(error62)) {
+        throw new Error(GCLOUD_NOT_FOUND_ERROR_MESSAGE);
+      }
+      throw error62;
+    }
+  }
+  static async uploadManifest(localManifestPath, projectName, manifestFileName, options) {
+    const gcsUri = getExitGateManifestGcsUri(projectName, manifestFileName);
+    if (typeof localManifestPath !== "string" || localManifestPath.trim() === "") {
+      throw new Error("Local manifest path must be a non-empty string.");
+    }
+    const resolvedPath = resolve5(localManifestPath);
+    if (GLOB_CHAR_REGEX.test(resolvedPath)) {
+      throw new Error(`Invalid local manifest path "${resolvedPath}". Path must not contain glob characters (*, ?, [, ]).`);
+    }
+    const spawnOptions = buildGcloudSpawnOptions(options);
+    try {
+      await ChildProcess.spawn("gcloud", ["storage", "cp", "--content-type=application/json", "--quiet", resolvedPath, gcsUri], spawnOptions);
+    } catch (error62) {
+      if (isEnoentError(error62)) {
+        throw new Error(GCLOUD_NOT_FOUND_ERROR_MESSAGE);
+      }
+      throw error62;
+    }
+    Log.debug(`Uploaded Exit Gate publishing manifest to "${gcsUri}".`);
+    return gcsUri;
+  }
+};
+function buildGcloudSpawnOptions(options) {
+  if (options?.accessToken !== void 0) {
+    return {
+      mode: "silent",
+      sensitiveOutput: true,
+      env: { ...process.env, CLOUDSDK_AUTH_ACCESS_TOKEN: options.accessToken }
+    };
+  }
+  return { mode: "silent" };
+}
+function isEnoentError(error62) {
+  return error62 !== null && typeof error62 === "object" && "code" in error62 && error62.code === "ENOENT";
+}
+
 // ng-dev/release/versioning/npm-command.js
 var NpmCommand = class {
-  static async publish(packagePath, distTag, registryUrl, cwd) {
+  static async publish(packagePath, distTag, registryUrl, cwd, env) {
     const args = ["publish", packagePath, "--access", "public", "--tag", distTag];
     if (registryUrl !== void 0) {
       args.push("--registry", registryUrl);
     }
-    await ChildProcess.spawn("npm", args, { mode: "silent", ...cwd ? { cwd } : {} });
+    await ChildProcess.spawn("npm", args, {
+      mode: "silent",
+      ...cwd ? { cwd } : {},
+      ...env ? { env } : {}
+    });
   }
-  static async checkVersionExists(packageName, version2, registryUrl, cwd) {
+  static async checkVersionExists(packageName, version2, registryUrl, cwd, env) {
     const args = ["view", `${packageName}@${version2}`, "version"];
     if (registryUrl !== void 0) {
       args.push("--registry", registryUrl);
     }
     try {
-      const result = await ChildProcess.spawn("npm", args, { mode: "silent", ...cwd ? { cwd } : {} });
+      const result = await ChildProcess.spawn("npm", args, {
+        mode: "silent",
+        ...cwd ? { cwd } : {},
+        ...env ? { env } : {}
+      });
       const output3 = result.stdout.trim();
       return output3 !== "";
     } catch (e) {
@@ -41133,13 +41382,17 @@ var NpmCommand = class {
       throw e;
     }
   }
-  static async deprecate(packageName, version2, message, registryUrl, cwd) {
+  static async deprecate(packageName, version2, message, registryUrl, cwd, env) {
     const args = ["deprecate", `${packageName}@${version2}`, message];
     if (registryUrl !== void 0) {
       args.push("--registry", registryUrl);
     }
     try {
-      await ChildProcess.spawn("npm", args, { mode: "silent", ...cwd ? { cwd } : {} });
+      await ChildProcess.spawn("npm", args, {
+        mode: "silent",
+        ...cwd ? { cwd } : {},
+        ...env ? { env } : {}
+      });
     } catch (e) {
       Log.error(Array(80).join("#"));
       Log.error(`  \u2718   An error occurred while deprecating "${packageName}".`);
@@ -41211,9 +41464,9 @@ function getErrorMessage2(error62) {
 }
 
 // ng-dev/release/publish/external-commands.js
-var import_semver7 = __toESM(require_semver());
+var import_semver8 = __toESM(require_semver());
 import { existsSync as existsSync5, readFileSync as readFileSync9 } from "fs";
-import { dirname as dirname4, join as join11, resolve as resolve5 } from "path";
+import { dirname as dirname4, join as join11, resolve as resolve6 } from "path";
 import os from "os";
 
 // ng-dev/release/publish/actions-error.js
@@ -41319,7 +41572,7 @@ var ExternalCommands = class {
         throw new Error("Invalid .nvmrc content: contains path traversal characters");
       }
       const versionPattern = /^[v0-9.-]+$/;
-      const isValidSemverRange = import_semver7.default.validRange(nodeVersionFromNvmrc) !== null;
+      const isValidSemverRange = import_semver8.default.validRange(nodeVersionFromNvmrc) !== null;
       if (!versionPattern.test(nodeVersionFromNvmrc) && !isValidSemverRange) {
         throw new Error("Invalid .nvmrc content: does not match valid version pattern");
       }
@@ -41331,8 +41584,8 @@ var ExternalCommands = class {
       const nodeBinPath = stdout.trim();
       if (nodeBinPath) {
         const homeDir = os.homedir();
-        const absoluteNodeBinPath = resolve5(nodeBinPath);
-        const absoluteProjectDir = resolve5(projectDir);
+        const absoluteNodeBinPath = resolve6(nodeBinPath);
+        const absoluteProjectDir = resolve6(projectDir);
         if (!absoluteNodeBinPath.startsWith(homeDir)) {
           throw new Error(`Security Error: Resolved Node.js path is outside the home directory: ${nodeBinPath}`);
         }
@@ -41353,7 +41606,7 @@ var ExternalCommands = class {
         cwd: projectDir
       });
       const detectedNodeVersion = nodeVersionOutput.trim();
-      if (!import_semver7.default.satisfies(detectedNodeVersion, nodeVersionFromNvmrc)) {
+      if (!import_semver8.default.satisfies(detectedNodeVersion, nodeVersionFromNvmrc)) {
         Log.error(`  \u2718   Node.js version mismatch after update.
 `);
         Log.error(`      Expected version: ${nodeVersionFromNvmrc}`);
@@ -41433,27 +41686,29 @@ var ExternalCommands = class {
 };
 
 // ng-dev/release/publish/actions/configure-next-as-major.js
-var import_semver9 = __toESM(require_semver());
+var import_semver11 = __toESM(require_semver());
 
 // ng-dev/utils/constants.js
 var workspaceRelativePackageJsonPath = "package.json";
 
 // ng-dev/release/publish/actions.js
+var import_semver10 = __toESM(require_semver());
 var import_fast_glob3 = __toESM(require_out4());
-import { existsSync as existsSync6, promises as fs3 } from "fs";
-import { join as join12 } from "path";
+import { chmodSync, existsSync as existsSync6, mkdtempSync, promises as fs3, rmSync, writeFileSync as writeFileSync5 } from "fs";
+import { tmpdir } from "os";
+import { join as join12, resolve as resolve7 } from "path";
 
 // ng-dev/release/versioning/experimental-versions.js
-var import_semver8 = __toESM(require_semver());
+var import_semver9 = __toESM(require_semver());
 function isExperimentalSemver(version2) {
   return version2.major === 0 && version2.minor >= 100;
 }
 function createExperimentalSemver(version2) {
-  version2 = new import_semver8.default.SemVer(version2);
-  const experimentalVersion = new import_semver8.default.SemVer(version2.format());
+  version2 = new import_semver9.default.SemVer(version2);
+  const experimentalVersion = new import_semver9.default.SemVer(version2.format());
   experimentalVersion.major = 0;
   experimentalVersion.minor = version2.major * 100 + version2.minor;
-  return new import_semver8.default.SemVer(experimentalVersion.format());
+  return new import_semver9.default.SemVer(experimentalVersion.format());
 }
 
 // ng-dev/release/versioning/version-tags.js
@@ -41900,11 +42155,115 @@ var ReleaseAction = class {
     const releaseSha = await this._getAndValidateLatestCommitForPublishing(publishBranch, releaseNotes.version, beforeStagingSha);
     await assertIntegrityOfBuiltPackages(builtPackagesWithInfo);
     await this._createGithubReleaseForVersion(releaseNotes, releaseSha, npmDistTag === "next", additionalOptions.showAsLatestOnGitHub);
-    for (const pkg of builtPackagesWithInfo) {
-      await this._publishBuiltPackageToNpm(pkg, npmDistTag);
+    if (this.config.exitGate !== void 0) {
+      await this._publishBuiltPackagesViaExitGate(builtPackagesWithInfo, npmDistTag, releaseNotes.version.format(), releaseSha);
+    } else {
+      for (const pkg of builtPackagesWithInfo) {
+        await this._publishBuiltPackageToNpm(pkg, npmDistTag);
+      }
+      await this._deprecatePackagesOnNpm(builtPackagesWithInfo);
+      Log.info(green("  \u2713   Published all packages successfully"));
     }
-    await this._deprecatePackagesOnNpm(builtPackagesWithInfo);
-    Log.info(green("  \u2713   Published all packages successfully"));
+  }
+  async _publishBuiltPackagesViaExitGate(builtPackagesWithInfo, npmDistTag, version2, releaseSha) {
+    const projectName = assertValidExitGateProject(this.config.exitGate.projectName);
+    assertValidNpmDistTag(npmDistTag);
+    const resolvedPackages = [];
+    for (const pkg of builtPackagesWithInfo) {
+      const outputPath = resolve7(this.projectDir, pkg.outputPath);
+      const packageJsonPath = join12(outputPath, "package.json");
+      try {
+        const pkgJson = JSON.parse(await fs3.readFile(packageJsonPath, "utf8"));
+        if (pkgJson.name !== void 0 && pkgJson.name !== pkg.name) {
+          throw new Error(`Package name mismatch in ${packageJsonPath}: expected "${pkg.name}", got "${String(pkgJson.name)}".`);
+        }
+        const parsedVersion = typeof pkgJson.version === "string" ? import_semver10.default.parse(pkgJson.version) : null;
+        if (parsedVersion === null || parsedVersion.format() !== pkgJson.version) {
+          throw new Error(`Invalid SemVer version "${String(pkgJson.version)}" in ${packageJsonPath}.`);
+        }
+        resolvedPackages.push({ pkg, outputPath, version: pkgJson.version });
+      } catch (e) {
+        Log.error(e instanceof Error ? e.message : String(e));
+        Log.error(`  \u2718   An error occurred while reading package metadata for "${pkg.name}".`);
+        throw new FatalReleaseActionError();
+      }
+    }
+    const tempDir = mkdtempSync(join12(tmpdir(), "ng-dev-exit-gate-"));
+    try {
+      chmodSync(tempDir, 448);
+      let accessToken;
+      try {
+        accessToken = await ExitGateCommand.getAccessToken({ useApplicationDefault: true });
+      } catch (e) {
+        Log.error(e instanceof Error ? e.message : String(e));
+        Log.error(`  \u2718   An error occurred while obtaining a Google Cloud ADC access token for "${projectName}".`);
+        Log.error("      Please ensure you are authenticated via `gcloud auth application-default login`.");
+        throw new FatalReleaseActionError();
+      }
+      const emptyNpmrcPath = join12(tempDir, "empty.npmrc");
+      writeFileSync5(emptyNpmrcPath, "", { mode: 384 });
+      const arNpmrcPath = join12(tempDir, "ar.npmrc");
+      writeFileSync5(arNpmrcPath, buildExitGateNpmrcContent(projectName, "EXIT_GATE_AR_TOKEN"), {
+        mode: 384
+      });
+      const npmCacheDir = join12(tempDir, "npm-cache");
+      const arRegistryUrl = getExitGateArRegistryUrl(projectName);
+      const publishEnv = buildIsolatedNpmEnv({
+        userconfigPath: arNpmrcPath,
+        globalconfigPath: emptyNpmrcPath,
+        cacheDir: npmCacheDir,
+        extraEnv: {
+          NPM_CONFIG_PROVENANCE: "false",
+          EXIT_GATE_AR_TOKEN: accessToken
+        }
+      });
+      for (const { pkg, outputPath, version: pkgVersion } of resolvedPackages) {
+        Log.debug(`Staging "${pkg.name}@${pkgVersion}" to Artifact Registry for OSS Exit Gate.`);
+        const spinner = new Spinner(`Staging "${pkg.name}@${pkgVersion}" to Artifact Registry`);
+        try {
+          const alreadyStaged = await NpmCommand.checkVersionExists(pkg.name, pkgVersion, arRegistryUrl, tempDir, publishEnv);
+          if (alreadyStaged) {
+            spinner.complete();
+            Log.info(green(`  \u2713   "${pkg.name}@${pkgVersion}" is already staged in Artifact Registry. Reusing existing tarball.`));
+            continue;
+          }
+          await NpmCommand.publish(outputPath, npmDistTag, arRegistryUrl, tempDir, publishEnv);
+          spinner.complete();
+          Log.info(green(`  \u2713   Successfully staged "${pkg.name}@${pkgVersion}" to Artifact Registry.`));
+        } catch (e) {
+          spinner.complete();
+          Log.error(redactSecret(String(e), accessToken));
+          Log.error(`  \u2718   An error occurred while staging "${pkg.name}" to Artifact Registry.`);
+          throw new FatalReleaseActionError();
+        }
+      }
+      const manifest = createExitGateManifest(npmDistTag, resolvedPackages.map(({ pkg, version: pkgVersion }) => ({
+        name: pkg.name,
+        version: pkgVersion
+      })));
+      const manifestFileName = createManifestFileName(version2, releaseSha);
+      const localManifestPath = join12(tempDir, manifestFileName);
+      writeFileSync5(localManifestPath, `${JSON.stringify(manifest, null, 2)}
+`, { mode: 384 });
+      let manifestGcsUri;
+      try {
+        manifestGcsUri = await ExitGateCommand.uploadManifest(localManifestPath, projectName, manifestFileName, { accessToken });
+      } catch (e) {
+        Log.error(redactSecret(String(e), accessToken));
+        Log.error(`  \u2718   An error occurred while uploading the OSS Exit Gate manifest for "${projectName}".`);
+        throw new FatalReleaseActionError();
+      }
+      Log.info(green(`  \u2713   Uploaded OSS Exit Gate release manifest (${manifestGcsUri}). Publishing to NPM has been triggered asynchronously via OSS Exit Gate.`));
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+    for (const pkg of builtPackagesWithInfo) {
+      if (!pkg.deprecated) {
+        continue;
+      }
+      Log.warn(`  \u26A0   OSS Exit Gate does not support "npm deprecate" for "${pkg.name}". Please run the following command manually once the release is published to NPM:`);
+      Log.warn(`      npm deprecate "${pkg.name}@${pkg.deprecated.version}" "${pkg.deprecated.message}"`);
+    }
   }
   async _deprecatePackagesOnNpm(builtPackagesWithInfo) {
     for (const pkg of builtPackagesWithInfo) {
@@ -41980,6 +42339,12 @@ var ReleaseAction = class {
     }
   }
 };
+function redactSecret(text, secret) {
+  if (!secret) {
+    return text;
+  }
+  return text.split(secret).join("[REDACTED]");
+}
 
 // ng-dev/release/versioning/prerelease-version.js
 function isFirstNextPrerelease(v) {
@@ -41990,7 +42355,7 @@ function isFirstNextPrerelease(v) {
 var ConfigureNextAsMajorAction = class extends ReleaseAction {
   constructor() {
     super(...arguments);
-    this._newVersion = import_semver9.default.parse(`${this.active.next.version.major + 1}.0.0-next.0`);
+    this._newVersion = import_semver11.default.parse(`${this.active.next.version.major + 1}.0.0-next.0`);
   }
   async getDescription() {
     const { branchName } = this.active.next;
@@ -42016,9 +42381,9 @@ var ConfigureNextAsMajorAction = class extends ReleaseAction {
 };
 
 // ng-dev/utils/semver.js
-var import_semver10 = __toESM(require_semver());
+var import_semver12 = __toESM(require_semver());
 function semverInc(version2, release, identifier) {
-  const clone2 = new import_semver10.default.SemVer(version2.version);
+  const clone2 = new import_semver12.default.SemVer(version2.version);
   return clone2.inc(release, identifier);
 }
 
@@ -42167,7 +42532,7 @@ var CutNpmNextReleaseCandidateAction = class extends CutNpmNextPrereleaseAction 
 };
 
 // ng-dev/release/publish/actions/cut-stable.js
-var import_semver15 = __toESM(require_semver());
+var import_semver17 = __toESM(require_semver());
 var CutStableAction = class extends ReleaseAction {
   constructor() {
     super(...arguments);
@@ -42216,7 +42581,7 @@ var CutStableAction = class extends ReleaseAction {
     return this._isNewMajor ? "next" : "latest";
   }
   _computeNewVersion({ version: version2 }) {
-    return import_semver15.default.parse(`${version2.major}.${version2.minor}.${version2.patch}`);
+    return import_semver17.default.parse(`${version2.major}.${version2.minor}.${version2.patch}`);
   }
   static async isActive(active) {
     if (active.exceptionalMinor !== null) {
@@ -42267,7 +42632,7 @@ var CutExceptionalMinorReleaseCandidateAction = class extends CutExceptionalMino
 };
 
 // ng-dev/release/publish/actions/exceptional-minor/prepare-exceptional-minor.js
-var import_semver17 = __toESM(require_semver());
+var import_semver19 = __toESM(require_semver());
 var PrepareExceptionalMinorAction = class extends ReleaseAction {
   constructor() {
     super(...arguments);
@@ -42275,7 +42640,7 @@ var PrepareExceptionalMinorAction = class extends ReleaseAction {
     this._baseBranch = this._patch.branchName;
     this._patchVersion = this._patch.version;
     this._newBranch = `${this._patchVersion.major}.${this._patchVersion.minor + 1}.x`;
-    this._newVersion = import_semver17.default.parse(`${this._patchVersion.major}.${this._patchVersion.minor + 1}.0-next.0`);
+    this._newVersion = import_semver19.default.parse(`${this._patchVersion.major}.${this._patchVersion.minor + 1}.0-next.0`);
   }
   async getDescription() {
     return `Prepare an exceptional minor based on the existing "${this._baseBranch}" branch (${this._newBranch}).`;
@@ -42306,7 +42671,7 @@ var PrepareExceptionalMinorAction = class extends ReleaseAction {
 };
 
 // ng-dev/release/publish/actions/shared/branch-off-next-branch.js
-var import_semver18 = __toESM(require_semver());
+var import_semver20 = __toESM(require_semver());
 
 // ng-dev/release/publish/actions/renovate-config-updates.js
 import { existsSync as existsSync7 } from "node:fs";
@@ -42379,7 +42744,7 @@ var BranchOffNextBranchBaseAction = class extends CutNpmNextPrereleaseAction {
   }
   async _createNextBranchUpdatePullRequest(releaseNotes, newVersion) {
     const { branchName: nextBranch, version: version2 } = this.active.next;
-    const newNextVersion = import_semver18.default.parse(`${version2.major}.${version2.minor + 1}.0-next.0`);
+    const newNextVersion = import_semver20.default.parse(`${version2.major}.${version2.minor + 1}.0-next.0`);
     const bumpCommitMessage = getCommitMessageForExceptionalNextVersionBump(newNextVersion);
     await this.checkoutUpstreamBranch(nextBranch);
     await this.updateProjectVersion(newNextVersion);
@@ -42424,15 +42789,15 @@ var MoveNextIntoReleaseCandidateAction = class extends BranchOffNextBranchBaseAc
 };
 
 // ng-dev/release/publish/actions/special/cut-lts-minor.js
-var import_semver19 = __toESM(require_semver());
+var import_semver21 = __toESM(require_semver());
 var SpecialCutLongTermSupportMinorAction = class extends ReleaseAction {
   async getDescription() {
     return `SPECIAL: Cut a new release for an LTS minor.`;
   }
   async perform() {
     const ltsBranch = await this._askForVersionBranch("Please specify the target LTS branch:");
-    const compareVersionForReleaseNotes = import_semver19.default.parse(await Prompt.input({ message: "Compare version for release" }));
-    const newVersion = import_semver19.default.parse(`${ltsBranch.branchVersion.major}.${ltsBranch.branchVersion.minor}.0`);
+    const compareVersionForReleaseNotes = import_semver21.default.parse(await Prompt.input({ message: "Compare version for release" }));
+    const newVersion = import_semver21.default.parse(`${ltsBranch.branchVersion.major}.${ltsBranch.branchVersion.minor}.0`);
     const { pullRequest, releaseNotes, builtPackagesWithInfo, beforeStagingSha } = await this.checkoutBranchAndStageVersion(newVersion, compareVersionForReleaseNotes, ltsBranch.branch);
     await this.promptAndWaitForPullRequestMerged(pullRequest);
     await this.publish(builtPackagesWithInfo, releaseNotes, beforeStagingSha, ltsBranch.branch, getLtsNpmDistTagOfMajor(newVersion.major), { showAsLatestOnGitHub: false });
@@ -42457,7 +42822,7 @@ var SpecialCutLongTermSupportMinorAction = class extends ReleaseAction {
 };
 
 // ng-dev/release/publish/actions/tag-recent-major-as-latest.js
-var import_semver20 = __toESM(require_semver());
+var import_semver22 = __toESM(require_semver());
 var TagRecentMajorAsLatest = class extends ReleaseAction {
   async getDescription() {
     return `Retag recently published major v${this.active.latest.version} as "latest" in NPM.`;
@@ -42485,7 +42850,7 @@ var TagRecentMajorAsLatest = class extends ReleaseAction {
       return false;
     }
     const packageInfo = await fetchProjectNpmPackageInfo(config2);
-    const npmLatestVersion = import_semver20.default.parse(packageInfo["dist-tags"]["latest"]);
+    const npmLatestVersion = import_semver22.default.parse(packageInfo["dist-tags"]["latest"]);
     return npmLatestVersion !== null && npmLatestVersion.major === latest.version.major - 1;
   }
 };
@@ -42510,7 +42875,7 @@ var actions = [
 // ng-dev/utils/version-check.js
 import * as path6 from "path";
 import * as fs4 from "fs";
-var localVersion = `0.0.0-58d8c8503c6172d011f47060d2c8902bc7b15b6c`;
+var localVersion = `0.0.0-4a1065feb183b1c9892e8e93f5dc5329e54bc3ff`;
 var verified = false;
 async function ngDevVersionMiddleware() {
   if (verified) {
@@ -42597,10 +42962,24 @@ var ReleaseTool = class {
     this._projectRoot = _projectRoot;
     this._flags = _flags;
     this.previousGitBranchOrRevision = this._git.getCurrentBranchOrRevision();
-    this._config = {
-      ...config2,
-      publishRegistry: _flags.publishRegistry ?? config2.publishRegistry
-    };
+    if (_flags.publishRegistry !== void 0) {
+      this._config = {
+        ...config2,
+        publishRegistry: _flags.publishRegistry,
+        exitGate: void 0
+      };
+    } else if (_flags.exitGateProject !== void 0) {
+      const projectName = assertValidExitGateProject(_flags.exitGateProject);
+      this._config = {
+        ...config2,
+        exitGate: { projectName },
+        publishRegistry: void 0
+      };
+    } else {
+      this._config = {
+        ...config2
+      };
+    }
   }
   async run() {
     Log.info();
@@ -42613,7 +42992,7 @@ var ReleaseTool = class {
     if (!await this._verifyNoUncommittedChanges() || !await this._verifyRunningFromNextBranch(nextBranchName) || !await this._verifyNoShallowRepository() || !await verifyNgDevToolIsUpToDate(this._projectRoot) || !await this._verifyInReleaseMergeMode()) {
       return CompletionState.FATAL_ERROR;
     }
-    if (!await this._verifyNpmLoginState()) {
+    if (!this._flags.stageOnly && !await this._verifyPublishAuthState()) {
       return CompletionState.MANUALLY_ABORTED;
     }
     process.env["HUSKY"] = "0";
@@ -42643,7 +43022,9 @@ var ReleaseTool = class {
   async cleanup() {
     this._git.checkout(this.previousGitBranchOrRevision, true);
     await ExternalCommands.invokeNvmInstall(this._projectRoot, true);
-    await NpmCommand.logout(this._config.publishRegistry);
+    if (!this._flags.stageOnly && !this._config.exitGate) {
+      await NpmCommand.logout(this._config.publishRegistry);
+    }
   }
   async _promptForReleaseAction(activeTrains) {
     const choices = [];
@@ -42710,17 +43091,30 @@ var ReleaseTool = class {
     }
     return true;
   }
-  async _verifyNpmLoginState() {
-    const registry2 = `NPM at the ${this._config.publishRegistry ?? "default NPM"} registry`;
-    if (this._config.publishRegistry?.includes("wombat-dressing-room.appspot.com")) {
-      Log.info("Unable to determine NPM login state for wombat proxy, requiring login now.");
-      try {
-        await NpmCommand.startInteractiveLogin(this._config.publishRegistry);
-      } catch {
-        return false;
+  async _verifyPublishAuthState() {
+    if (this._config.exitGate !== void 0) {
+      if (await ExitGateCommand.checkAdcAuthenticated()) {
+        Log.debug("Already authenticated with Google Cloud ADC for OSS Exit Gate.");
+        return true;
       }
-      return true;
+      Log.warn("  \u2718   Not currently authenticated with Google Cloud Application Default Credentials (ADC) for OSS Exit Gate.");
+      const shouldLogin2 = await Prompt.confirm({
+        message: "Would you like to authenticate with Google Cloud (gcloud auth application-default login) now?"
+      });
+      if (shouldLogin2) {
+        Log.debug("Starting interactive Google Cloud ADC login.");
+        try {
+          await ExitGateCommand.startInteractiveAdcLogin();
+        } catch (e) {
+          Log.error(e);
+          Log.error("  \u2718   Failed to authenticate with Google Cloud ADC.");
+          return false;
+        }
+        return true;
+      }
+      return false;
     }
+    const registry2 = `NPM at the ${this._config.publishRegistry ?? "default NPM"} registry`;
     if (await NpmCommand.checkIsLoggedIn(this._config.publishRegistry)) {
       Log.debug(`Already logged into ${registry2}.`);
       return true;
@@ -42743,7 +43137,11 @@ var ReleaseTool = class {
 // ng-dev/release/publish/cli.js
 function builder22(argv) {
   return addGithubTokenOption(argv).option("publishRegistry", {
-    type: "string"
+    type: "string",
+    description: "NPM registry URL to publish packages to (overrides config and bypasses OSS Exit Gate)."
+  }).option("exit-gate-project", {
+    type: "string",
+    description: "OSS Exit Gate project name (overrides release.exitGate.projectName)."
   }).option("stage-only", {
     type: "boolean",
     default: false,
@@ -42782,7 +43180,7 @@ var ReleasePublishCommandModule = {
 import { existsSync as existsSync8, cpSync } from "fs";
 import { rm } from "fs/promises";
 import { join as join15 } from "path";
-import { tmpdir } from "os";
+import { tmpdir as tmpdir2 } from "os";
 var PATHS_TO_EXCLUDE = [
   "MODULE.bazel.lock",
   "**/MODULE.bazel.lock",
@@ -42858,7 +43256,7 @@ var SnapshotPublisher = class _SnapshotPublisher {
       const packageRepo = pkg.snapshotRepo;
       const owner = this.config.github.owner;
       const url3 = `https://github.com/${owner}/${packageRepo}.git`;
-      const tmpRepoDir = join15(tmpdir(), "ng-snapshot-publishing", packageRepo);
+      const tmpRepoDir = join15(tmpdir2(), "ng-snapshot-publishing", packageRepo);
       if (existsSync8(tmpRepoDir)) {
         await rm(tmpRepoDir, { recursive: true, force: true });
       }
@@ -42950,7 +43348,7 @@ import url2 from "url";
 
 // ng-dev/release/stamping/env-stamp.js
 import * as fs5 from "fs";
-var import_semver21 = __toESM(require_semver());
+var import_semver23 = __toESM(require_semver());
 import { join as join16 } from "path";
 async function printEnvStamp(mode, includeVersion) {
   const git = await GitClient.get();
@@ -43033,7 +43431,7 @@ function getVersionFromWorkspacePackageJson(git) {
   if (packageJson.version === void 0) {
     throw new Error(`No workspace version found in: ${packageJsonPath}`);
   }
-  return new import_semver21.default.SemVer(packageJson.version);
+  return new import_semver23.default.SemVer(packageJson.version);
 }
 
 // ng-dev/release/stamping/cli.js
@@ -43104,7 +43502,7 @@ var ReleaseNpmDistTagDeleteCommand = {
 };
 
 // ng-dev/release/npm-dist-tag/set/cli.js
-var import_semver22 = __toESM(require_semver());
+var import_semver24 = __toESM(require_semver());
 function builder26(args) {
   return args.positional("tagName", {
     type: "string",
@@ -43125,7 +43523,7 @@ async function handler26(args) {
   const config2 = await getConfig();
   assertValidReleaseConfig(config2);
   const { npmPackages, publishRegistry } = config2.release;
-  const version2 = import_semver22.default.parse(rawVersion);
+  const version2 = import_semver24.default.parse(rawVersion);
   if (version2 === null) {
     Log.error(`Invalid version specified (${rawVersion}). Unable to set NPM dist tag.`);
     process.exit(1);
@@ -43177,21 +43575,25 @@ var ReleaseNpmDistTagCommand = {
 
 // ng-dev/release/recover-ci-publish/recover-ci-publish.js
 import fs6 from "node:fs";
-import { tmpdir as tmpdir3 } from "node:os";
+import { tmpdir as tmpdir4 } from "node:os";
 import path8 from "node:path";
 
 // github-actions/release/publish/lib/publish-ci.js
-var import_semver23 = __toESM(require_semver());
-import { join as join17, resolve as resolve6 } from "path";
-import { existsSync as existsSync9, writeFileSync as writeFileSync5, rmSync, mkdtempSync } from "fs";
-import { tmpdir as tmpdir2 } from "os";
+var import_semver25 = __toESM(require_semver());
+import { join as join17, resolve as resolve8, sep as sep3 } from "path";
+import { chmodSync as chmodSync2, createReadStream, existsSync as existsSync9, lstatSync as lstatSync3, mkdtempSync as mkdtempSync2, realpathSync, rmSync as rmSync2, writeFileSync as writeFileSync6 } from "fs";
+import { tmpdir as tmpdir3 } from "os";
+import { createGunzip } from "zlib";
 
 // github-actions/release/publish/lib/publish-summary.js
 var PublishSummary = class {
-  constructor() {
+  constructor(options = {}) {
+    this.options = options;
     this.packages = [];
     this.tags = [];
     this.release = null;
+    this.exitGate = null;
+    this.warnings = [];
   }
   addPackage(result) {
     this.packages.push(result);
@@ -43202,9 +43604,15 @@ var PublishSummary = class {
   setRelease(result) {
     this.release = result;
   }
+  setExitGate(result) {
+    this.exitGate = result;
+  }
+  addWarning(warning) {
+    this.warnings.push(warning);
+  }
   /** Returns whether any operation failed. */
   hasFailures() {
-    return this.packages.some((p) => p.status === "FAILED") || this.tags.some((t) => t.status === "FAILED") || this.release !== null && this.release.status === "FAILED";
+    return this.packages.some((p) => p.status === "FAILED") || this.tags.some((t) => t.status === "FAILED") || this.release !== null && this.release.status === "FAILED" || this.exitGate?.status === "FAILED";
   }
   /** Returns whether a specific package failed to publish. */
   hasPackageFailed(name) {
@@ -43226,22 +43634,74 @@ var PublishSummary = class {
     if (this.release && this.release.status === "FAILED") {
       failures.push(`GitHub Release "${this.release.name}" failed to create: ${this.release.error}`);
     }
+    if (this.exitGate && this.exitGate.status === "FAILED") {
+      failures.push(`OSS Exit Gate trigger for project "${this.exitGate.project}" failed: ${this.exitGate.error}`);
+    }
     return failures;
   }
   /** Formats the collected results as a Markdown summary. */
   toMarkdown() {
-    let md = "## Release Publish Summary\n\n";
+    let md = `## Release Publish Summary${this.options.dryRun ? " (Dry-Run)" : ""}
+
+`;
     md += "### NPM Packages\n\n";
     md += "| Package | Version | Status | Detail |\n";
     md += "| --- | --- | --- | --- |\n";
     for (const p of this.packages) {
-      const statusEmoji = p.status === "PUBLISHED" ? "\u2705" : p.status === "SKIPPED" ? "\u26A0\uFE0F" : "\u274C";
-      const statusText = p.status === "PUBLISHED" ? "Published" : p.status === "SKIPPED" ? "Skipped (Already Published)" : "Failed";
-      const detail = p.error ? `\`${sanitizeErrorForMarkdownTable(p.error)}\`` : "";
-      md += `| \`${p.name}\` | \`${p.version}\` | ${statusEmoji} ${statusText} | ${detail} |
+      let statusLabel;
+      switch (p.status) {
+        case "STAGED":
+          statusLabel = "\u2705 Staged (AR)";
+          break;
+        case "PUBLISHED":
+          statusLabel = "\u2705 Published";
+          break;
+        case "SKIPPED":
+          statusLabel = "\u26A0\uFE0F Skipped (Already Published)";
+          break;
+        case "FAILED":
+          statusLabel = "\u274C Failed";
+          break;
+      }
+      const rawDetail = p.status === "FAILED" ? p.error ?? p.detail : p.detail ?? p.error;
+      const detail = rawDetail ? `\`${sanitizeErrorForMarkdownTable(rawDetail)}\`` : "";
+      md += `| \`${p.name}\` | \`${p.version}\` | ${statusLabel} | ${detail} |
 `;
     }
     md += "\n";
+    if (this.exitGate !== null) {
+      const eg = this.exitGate;
+      md += "### OSS Exit Gate\n\n";
+      md += "| Project | Dist Tag | Status | Detail |\n";
+      md += "| --- | --- | --- | --- |\n";
+      let statusLabel;
+      switch (eg.status) {
+        case "TRIGGERED":
+          statusLabel = "\u2705 Triggered";
+          break;
+        case "SKIPPED":
+          statusLabel = "\u26A0\uFE0F Skipped";
+          break;
+        case "FAILED":
+          statusLabel = "\u274C Failed";
+          break;
+      }
+      let rawDetail;
+      if (eg.status === "FAILED") {
+        rawDetail = eg.error ?? eg.detail;
+      } else if (eg.detail && eg.manifestUri) {
+        rawDetail = `${eg.detail} (${eg.manifestUri})`;
+      } else {
+        rawDetail = eg.detail ?? eg.manifestUri;
+      }
+      const detail = rawDetail ? `\`${sanitizeErrorForMarkdownTable(rawDetail)}\`` : "";
+      md += `| \`${sanitizeErrorForMarkdownTable(eg.project)}\` | \`${sanitizeErrorForMarkdownTable(eg.distTag)}\` | ${statusLabel} | ${detail} |
+`;
+      md += "\n";
+      if (eg.status === "TRIGGERED" && !this.options.dryRun) {
+        md += "> **Note:** Packages have been staged to Artifact Registry and OSS Exit Gate has been triggered. Publishing to npmjs.org happens asynchronously; monitor OSS Exit Gate notification emails for completion.\n\n";
+      }
+    }
     md += "### Git Tags & GitHub Release\n\n";
     md += "| Item | Status | Detail |\n";
     md += "| --- | --- | --- |\n";
@@ -43260,6 +43720,13 @@ var PublishSummary = class {
       md += `| Release \`${r.name}\` | ${statusEmoji} ${statusText} | ${detail} |
 `;
     }
+    if (this.warnings.length > 0) {
+      md += "\n### Warnings / Manual Follow-ups\n\n";
+      for (const warning of this.warnings) {
+        md += `- ${warning}
+`;
+      }
+    }
     return md;
   }
 };
@@ -43277,31 +43744,34 @@ var PublishCiTool = class {
     this.git = git;
     this.projectDir = projectDir;
     this.options = options;
-    this.summary = new PublishSummary();
+    this.summary = new PublishSummary({ dryRun: options.dryRun });
   }
   /**
    * Executes the publish-ci process.
    */
   async run() {
-    if (this.options.useLocalNpmConfig) {
-      if (process.env["CI"] || process.env["GITHUB_ACTIONS"]) {
-        throw new Error("useLocalNpmConfig cannot be used in a CI environment.");
-      }
-    } else if (!this.options.dryRun && !process.env["WOMBOT_TOKEN"]) {
-      throw new Error("WOMBOT_TOKEN environment variable is not defined.");
+    if (this.options.useApplicationDefaultCredentials && (process.env["CI"] || process.env["GITHUB_ACTIONS"])) {
+      throw new Error("useApplicationDefaultCredentials cannot be used in a CI environment.");
+    }
+    let exitGateProject = this.options.exitGateProject || this.config.release.exitGate?.projectName;
+    if (exitGateProject !== void 0 && exitGateProject !== "") {
+      exitGateProject = assertValidExitGateProject(exitGateProject);
+    } else if (!this.options.dryRun) {
+      throw new Error("OSS Exit Gate project name is not defined. Configure `release.exitGate.projectName` or pass `exitGateProject`.");
     }
     this.assertExpectedSha();
     const newVersion = readPackageJsonAtRef(this.git, "HEAD").version;
     const builtPackagesWithInfo = await this.resolveTgzPackages(newVersion);
-    const newSemver = import_semver23.default.parse(newVersion);
+    const newSemver = import_semver25.default.parse(newVersion);
     if (!newSemver) {
       throw new Error(`Failed to parse version ${newVersion} as semver.`);
     }
     const npmDistTag = await determineNpmDistTag(newSemver, this.config.release, this.git);
+    assertValidNpmDistTag(npmDistTag);
     if (!this.options.skipTagging) {
       const beforeStagingSha = this.getBeforeStagingSha();
       const versionAtBeforeStaging = readPackageJsonAtRef(this.git, beforeStagingSha).version;
-      const versionAtBeforeStagingSemver = import_semver23.default.parse(versionAtBeforeStaging);
+      const versionAtBeforeStagingSemver = import_semver25.default.parse(versionAtBeforeStaging);
       if (!versionAtBeforeStagingSemver) {
         throw new Error(`Failed to parse version ${versionAtBeforeStaging} as semver.`);
       }
@@ -43312,7 +43782,7 @@ var PublishCiTool = class {
       Log.info("Skipping Git tagging and GitHub Release creation as configured.");
     }
     if (!this.summary.hasFailures()) {
-      await this.publishAndDeprecatePackages(builtPackagesWithInfo, npmDistTag, newVersion);
+      await this.publishPackagesViaExitGate(builtPackagesWithInfo, npmDistTag, newVersion, exitGateProject);
     } else {
       Log.error("Skipping package publishing due to tagging or release creation failures.");
     }
@@ -43320,7 +43790,7 @@ var PublishCiTool = class {
     Log.info("\n" + markdownSummary);
     if (process.env["GITHUB_STEP_SUMMARY"]) {
       try {
-        writeFileSync5(process.env["GITHUB_STEP_SUMMARY"], markdownSummary, { flag: "a" });
+        writeFileSync6(process.env["GITHUB_STEP_SUMMARY"], markdownSummary, { flag: "a" });
         Log.info(green("  \u2713   Written job summary to GITHUB_STEP_SUMMARY."));
       } catch (e) {
         Log.warn(`Warning: Failed to write GITHUB_STEP_SUMMARY: ${e}`);
@@ -43332,25 +43802,58 @@ var PublishCiTool = class {
 ${failures}`);
     }
   }
-  /** Resolves the pre-built .tgz packages from the builtPackagesDir. */
+  /**
+   * Resolves the pre-built `.tgz` packages from `builtPackagesDir` and reads each tarball's
+   * authoritative `package/package.json` to obtain its true package version (including `0.x`
+   * versions for experimental packages).
+   */
   async resolveTgzPackages(version2) {
     if (!existsSync9(this.options.builtPackagesDir)) {
       throw new Error(`The built packages directory does not exist: ${this.options.builtPackagesDir}`);
     }
+    const realBuiltDir = realpathSync(this.options.builtPackagesDir);
     const builtPackages = [];
+    const packageVersions = /* @__PURE__ */ new Map();
+    const parsedReleaseSemver = import_semver25.default.parse(version2);
+    const experimentalVersion = parsedReleaseSemver ? createExperimentalSemver(parsedReleaseSemver).format() : void 0;
     for (const npmPkg of this.config.release.npmPackages) {
+      const expectedPkgVersion = npmPkg.experimental && experimentalVersion !== void 0 ? experimentalVersion : version2;
       const scopeAndName = npmPkg.name.startsWith("@") ? npmPkg.name.slice(1) : npmPkg.name;
-      const fileName = `${scopeAndName.replace(/\//g, "-")}-${version2}.tgz`;
+      const fileName = `${scopeAndName.replace(/\//g, "-")}-${expectedPkgVersion}.tgz`;
       const tgzPath = join17(this.options.builtPackagesDir, fileName);
       if (!existsSync9(tgzPath)) {
         throw new Error(`Expected built package file not found: ${tgzPath}`);
       }
+      if (!lstatSync3(tgzPath).isFile()) {
+        throw new Error(`Built package path is not a regular file: ${tgzPath}`);
+      }
+      const realTgzPath = realpathSync(tgzPath);
+      const expectedPrefix = realBuiltDir.endsWith(sep3) ? realBuiltDir : realBuiltDir + sep3;
+      if (!realTgzPath.startsWith(expectedPrefix)) {
+        throw new Error(`Built package path escapes builtPackagesDir: ${tgzPath} (resolved to ${realTgzPath})`);
+      }
+      const pkgMetadata = await readPackageJsonFromTgz(realTgzPath);
+      if (pkgMetadata.name !== npmPkg.name) {
+        throw new Error(`Tarball ${tgzPath} contains package "${pkgMetadata.name}", expected "${npmPkg.name}".`);
+      }
+      const parsedPkgVersion = import_semver25.default.parse(pkgMetadata.version);
+      if (parsedPkgVersion === null || parsedPkgVersion.format() !== pkgMetadata.version) {
+        throw new Error(`Tarball ${tgzPath} contains invalid SemVer version "${pkgMetadata.version}".`);
+      }
+      if (pkgMetadata.version !== expectedPkgVersion) {
+        throw new Error(`Tarball ${tgzPath} contains version "${pkgMetadata.version}", expected "${expectedPkgVersion}".`);
+      }
+      packageVersions.set(npmPkg.name, pkgMetadata.version);
       builtPackages.push({
         name: npmPkg.name,
         outputPath: tgzPath
       });
     }
-    return await analyzeAndExtendBuiltPackagesWithInfo(builtPackages, this.config.release.npmPackages);
+    const extended2 = await analyzeAndExtendBuiltPackagesWithInfo(builtPackages, this.config.release.npmPackages);
+    return extended2.map((pkg) => ({
+      ...pkg,
+      version: packageVersions.get(pkg.name)
+    }));
   }
   /**
    * Asserts that the current HEAD commit SHA matches the expected SHA passed in options.
@@ -43409,10 +43912,10 @@ ${failures}`);
       let highestStableVersion = null;
       for (const tag of tags) {
         const versionStr = tag.startsWith("v") ? tag.slice(1) : tag;
-        const parsed = import_semver23.default.parse(versionStr);
+        const parsed = import_semver25.default.parse(versionStr);
         if (parsed && parsed.prerelease.length === 0) {
-          if (import_semver23.default.lt(parsed, newSemver)) {
-            if (highestStableVersion === null || import_semver23.default.gt(parsed, highestStableVersion)) {
+          if (import_semver25.default.lt(parsed, newSemver)) {
+            if (highestStableVersion === null || import_semver25.default.gt(parsed, highestStableVersion)) {
               highestStableVersion = parsed;
             }
           }
@@ -43588,96 +44091,412 @@ ${failures}`);
     }
   }
   /**
-   * Publishes the pre-built packages to the NPM registry via Wombat Dressing Room.
-   *
-   * Temporarily configures the local `.npmrc` file to point to the Wombat registry and include
-   * the authenticated `WOMBOT_TOKEN`. After publishing all resolved packages, the original
-   * `.npmrc` is restored (or deleted if it did not exist before).
+   * Stages pre-built packages to Google Cloud Artifact Registry and uploads a manifest to GCS
+   * to trigger asynchronous publishing to npmjs.org via OSS Exit Gate.
    *
    * @param builtPackages List of built packages to be published.
    * @param npmDistTag The NPM distribution tag (e.g. 'latest', 'next') to publish under.
+   * @param version The release version string being published.
+   * @param exitGateProject The OSS Exit Gate project name (may be undefined in dry-run mode).
    */
-  async publishAndDeprecatePackages(builtPackages, npmDistTag, version2) {
+  async publishPackagesViaExitGate(builtPackages, npmDistTag, version2, exitGateProject) {
     if (this.options.dryRun) {
+      const projectLabel = exitGateProject || "<unconfigured>";
+      const arRegistryUrl = exitGateProject ? getExitGateArRegistryUrl(exitGateProject) : "https://us-npm.pkg.dev/oss-exit-gate-prod/<project>--npm/";
       for (const pkg of builtPackages) {
-        Log.info(`[Dry-Run] Would publish package: ${pkg.name} to Wombat`);
-        this.summary.addPackage({ name: pkg.name, version: version2, status: "PUBLISHED" });
+        Log.info(`[Dry-Run] Would stage package: ${pkg.name}@${pkg.version} to Artifact Registry (${arRegistryUrl})`);
+        this.summary.addPackage({ name: pkg.name, version: pkg.version, status: "STAGED" });
         if (pkg.deprecated) {
-          Log.info(`[Dry-Run] Would deprecate package: ${pkg.name}@${pkg.deprecated.version}`);
+          Log.warn(`[Dry-Run] Skipping deprecation for ${pkg.name}@${pkg.deprecated.version} (unsupported by OSS Exit Gate; manual deprecation required after publish).`);
+          this.summary.addWarning(`Manual deprecation required for \`${pkg.name}@${pkg.deprecated.version}\`: \`npm deprecate "${pkg.name}@${pkg.deprecated.version}" "${pkg.deprecated.message}"\``);
         }
       }
+      const manifest = createExitGateManifest(npmDistTag, builtPackages.map(({ name, version: pkgVersion }) => ({ name, version: pkgVersion })));
+      const manifestFileName = createManifestFileName(version2, this.options.expectedSha);
+      const gcsUri = exitGateProject ? getExitGateManifestGcsUri(exitGateProject, manifestFileName) : `gs://oss-exit-gate-prod-projects-bucket/<project>/npm/manifests/${manifestFileName}`;
+      Log.info(`[Dry-Run] Would upload OSS Exit Gate manifest to ${gcsUri}:
+${JSON.stringify(manifest, null, 2)}`);
+      this.summary.setExitGate({
+        project: projectLabel,
+        distTag: npmDistTag,
+        manifestUri: gcsUri,
+        status: "TRIGGERED",
+        detail: "Dry-run"
+      });
       return;
     }
-    const tempDir = mkdtempSync(join17(tmpdir2(), "angular-publish-ci-"));
-    const tempNpmrcPath = join17(tempDir, ".npmrc");
-    const originalUserconfig = process.env["NPM_CONFIG_USERCONFIG"];
+    if (!exitGateProject) {
+      throw new Error("OSS Exit Gate project name is not defined. Configure `release.exitGate.projectName` or pass `exitGateProject`.");
+    }
+    const tempDir = mkdtempSync2(join17(tmpdir3(), "angular-publish-ci-"));
+    chmodSync2(tempDir, 448);
     try {
-      if (!this.options.useLocalNpmConfig) {
-        const wombatNpmrcContent = [
-          `registry=https://wombat-dressing-room.appspot.com/`,
-          `//wombat-dressing-room.appspot.com/:_authToken=\${WOMBOT_TOKEN}`
-        ].join("\n") + "\n";
-        writeFileSync5(tempNpmrcPath, wombatNpmrcContent);
-        Log.info(green(`  \u2713   Created temporary .npmrc for Wombat registry.`));
-        process.env["NPM_CONFIG_USERCONFIG"] = tempNpmrcPath;
-      } else {
-        Log.info("Using default local NPM configuration.");
-      }
+      const emptyNpmrcPath = join17(tempDir, "empty.npmrc");
+      writeFileSync6(emptyNpmrcPath, "", { mode: 384 });
+      const npmCacheDir = join17(tempDir, "npm-cache");
+      const checkEnv = buildIsolatedNpmEnv({
+        userconfigPath: emptyNpmrcPath,
+        globalconfigPath: emptyNpmrcPath,
+        cacheDir: npmCacheDir
+      });
+      const packagesToStage = [];
       for (const pkg of builtPackages) {
-        Log.info(`Checking if "${pkg.name}@${version2}" is already published...`);
+        Log.info(`Checking if "${pkg.name}@${pkg.version}" is already published on NPM...`);
         try {
-          const exists = await NpmCommand.checkVersionExists(pkg.name, version2, this.config.release.publishRegistry, tempDir);
+          const exists = await NpmCommand.checkVersionExists(pkg.name, pkg.version, PUBLIC_NPM_REGISTRY_URL, tempDir, checkEnv);
           if (exists) {
-            Log.warn(`Warning: Package "${pkg.name}@${version2}" is already published. Skipping.`);
-            this.summary.addPackage({ name: pkg.name, version: version2, status: "SKIPPED" });
+            Log.warn(`Warning: Package "${pkg.name}@${pkg.version}" is already published. Skipping.`);
+            this.summary.addPackage({ name: pkg.name, version: pkg.version, status: "SKIPPED" });
             continue;
           }
-          Log.info(`Publishing "${pkg.name}"...`);
-          await NpmCommand.publish(resolve6(pkg.outputPath), npmDistTag, this.config.release.publishRegistry, tempDir);
-          Log.info(green(`  \u2713   Successfully published "${pkg.name}".`));
-          this.summary.addPackage({ name: pkg.name, version: version2, status: "PUBLISHED" });
+          packagesToStage.push(pkg);
         } catch (e) {
-          Log.error(`An error occurred while publishing "${pkg.name}": ${e}`);
+          Log.error(`Failed to check existing version for "${pkg.name}@${pkg.version}": ${e}`);
           this.summary.addPackage({
             name: pkg.name,
-            version: version2,
+            version: pkg.version,
             status: "FAILED",
             error: String(e)
           });
         }
       }
-      for (const pkg of builtPackages) {
-        if (!pkg.deprecated) {
-          continue;
+      if (this.summary.hasFailures()) {
+        Log.error("Aborting Artifact Registry staging due to package version check failures.");
+        this.summary.setExitGate({
+          project: exitGateProject,
+          distTag: npmDistTag,
+          status: "SKIPPED",
+          detail: "Aborted due to package version check failures."
+        });
+        return;
+      }
+      if (packagesToStage.length === 0) {
+        Log.info("All packages are already published on NPM. Skipping Artifact Registry staging and Exit Gate trigger.");
+        this.summary.setExitGate({
+          project: exitGateProject,
+          distTag: npmDistTag,
+          status: "SKIPPED",
+          detail: "All packages already published on NPM."
+        });
+        return;
+      }
+      const accessToken = await ExitGateCommand.getAccessToken({
+        useApplicationDefault: this.options.useApplicationDefaultCredentials,
+        maskSecret: this.options.maskSecret
+      });
+      const gcloudOptions = this.options.useApplicationDefaultCredentials ? { accessToken } : void 0;
+      const arNpmrcPath = join17(tempDir, "ar.npmrc");
+      writeFileSync6(arNpmrcPath, buildExitGateNpmrcContent(exitGateProject, "EXIT_GATE_AR_TOKEN"), {
+        mode: 384
+      });
+      const arRegistryUrl = getExitGateArRegistryUrl(exitGateProject);
+      const publishEnv = buildIsolatedNpmEnv({
+        userconfigPath: arNpmrcPath,
+        globalconfigPath: emptyNpmrcPath,
+        cacheDir: npmCacheDir,
+        extraEnv: {
+          NPM_CONFIG_PROVENANCE: "false",
+          EXIT_GATE_AR_TOKEN: accessToken
         }
-        if (this.summary.hasPackageFailed(pkg.name)) {
-          Log.warn(`Skipping deprecation for "${pkg.name}" because publish failed.`);
-          continue;
-        }
-        Log.info(`Deprecating "${pkg.name}"...`);
-        const { version: version3, message } = pkg.deprecated;
+      });
+      for (const pkg of packagesToStage) {
+        Log.info(`Checking if "${pkg.name}@${pkg.version}" is already staged in Artifact Registry...`);
         try {
-          await NpmCommand.deprecate(pkg.name, version3, message, this.config.release.publishRegistry, tempDir);
-          Log.info(green(`  \u2713   Successfully deprecated "${pkg.name}@${version3}".`));
+          const alreadyStaged = await NpmCommand.checkVersionExists(pkg.name, pkg.version, arRegistryUrl, tempDir, publishEnv);
+          if (alreadyStaged) {
+            Log.info(green(`  \u2713   "${pkg.name}@${pkg.version}" is already staged in Artifact Registry. Reusing existing tarball.`));
+            this.summary.addPackage({
+              name: pkg.name,
+              version: pkg.version,
+              status: "STAGED",
+              detail: "Reused existing AR tarball"
+            });
+            continue;
+          }
+          Log.info(`Staging "${pkg.name}@${pkg.version}" to Artifact Registry...`);
+          await NpmCommand.publish(resolve8(pkg.outputPath), npmDistTag, arRegistryUrl, tempDir, publishEnv);
+          Log.info(green(`  \u2713   Successfully staged "${pkg.name}" to Artifact Registry.`));
+          this.summary.addPackage({ name: pkg.name, version: pkg.version, status: "STAGED" });
         } catch (e) {
-          Log.error(`Failed to deprecate "${pkg.name}": ${e}`);
+          const sanitizedError = redactSecret2(String(e), accessToken);
+          Log.error(`An error occurred while staging "${pkg.name}": ${sanitizedError}`);
+          this.summary.addPackage({
+            name: pkg.name,
+            version: pkg.version,
+            status: "FAILED",
+            error: sanitizedError
+          });
+        }
+      }
+      if (this.summary.hasFailures()) {
+        Log.error("Skipping OSS Exit Gate manifest upload due to Artifact Registry staging failures.");
+        this.summary.setExitGate({
+          project: exitGateProject,
+          distTag: npmDistTag,
+          status: "SKIPPED",
+          detail: "Aborted due to Artifact Registry staging failures."
+        });
+      } else {
+        const manifest = createExitGateManifest(npmDistTag, packagesToStage.map(({ name, version: pkgVersion }) => ({ name, version: pkgVersion })));
+        const manifestFileName = createManifestFileName(version2, this.options.expectedSha);
+        const localManifestPath = join17(tempDir, manifestFileName);
+        writeFileSync6(localManifestPath, JSON.stringify(manifest, null, 2) + "\n", { mode: 384 });
+        try {
+          const gcsUri = gcloudOptions ? await ExitGateCommand.uploadManifest(localManifestPath, exitGateProject, manifestFileName, gcloudOptions) : await ExitGateCommand.uploadManifest(localManifestPath, exitGateProject, manifestFileName);
+          Log.info(green(`  \u2713   Uploaded OSS Exit Gate manifest to ${gcsUri}.`));
+          this.summary.setExitGate({
+            project: exitGateProject,
+            distTag: npmDistTag,
+            manifestUri: gcsUri,
+            status: "TRIGGERED"
+          });
+        } catch (e) {
+          const sanitizedError = redactSecret2(String(e), accessToken);
+          Log.error(`Failed to upload OSS Exit Gate manifest: ${sanitizedError}`);
+          this.summary.setExitGate({
+            project: exitGateProject,
+            distTag: npmDistTag,
+            status: "FAILED",
+            error: sanitizedError
+          });
+        }
+      }
+      if (!this.summary.hasFailures()) {
+        for (const pkg of builtPackages) {
+          if (!pkg.deprecated || this.summary.hasPackageFailed(pkg.name)) {
+            continue;
+          }
+          const { version: deprecatedVersion, message } = pkg.deprecated;
+          const manualCmd = `npm deprecate "${pkg.name}@${deprecatedVersion}" "${message}"`;
+          Log.warn(`Warning: Skipping deprecation for "${pkg.name}@${deprecatedVersion}" because OSS Exit Gate does not support \`npm deprecate\`. Run manually after publishing completes: ${manualCmd}`);
+          this.summary.addWarning(`Manual deprecation required for \`${pkg.name}@${deprecatedVersion}\`: \`${manualCmd}\``);
         }
       }
     } finally {
       try {
-        rmSync(tempDir, { recursive: true, force: true });
+        rmSync2(tempDir, { recursive: true, force: true });
       } catch (e) {
         Log.warn(`Warning: Failed to clean up temporary directory ${tempDir}: ${e}`);
-      } finally {
-        if (originalUserconfig !== void 0) {
-          process.env["NPM_CONFIG_USERCONFIG"] = originalUserconfig;
-        } else {
-          delete process.env["NPM_CONFIG_USERCONFIG"];
-        }
       }
     }
   }
 };
+var MAX_TARBALL_METADATA_BYTES = 1024 * 1024;
+var TAR_BLOCK_SIZE = 512;
+async function readPackageJsonFromTgz(tgzPath) {
+  const fileStream = createReadStream(tgzPath);
+  const gunzip = createGunzip();
+  fileStream.on("error", (err) => gunzip.destroy(err));
+  fileStream.pipe(gunzip);
+  const headerBuf = Buffer.alloc(TAR_BLOCK_SIZE);
+  let headerOffset = 0;
+  let mode = "header";
+  let remainingDataBytes = 0;
+  let remainingPadBytes = 0;
+  let collectTarget = null;
+  let collectedChunks = [];
+  let paxPath;
+  let paxSize;
+  let gnuLongName;
+  try {
+    outer:
+      for await (const rawChunk of gunzip) {
+        const chunk = Buffer.isBuffer(rawChunk) ? rawChunk : Buffer.from(rawChunk);
+        let pos = 0;
+        while (pos < chunk.length) {
+          if (mode === "header") {
+            const toCopy = Math.min(TAR_BLOCK_SIZE - headerOffset, chunk.length - pos);
+            chunk.copy(headerBuf, headerOffset, pos, pos + toCopy);
+            headerOffset += toCopy;
+            pos += toCopy;
+            if (headerOffset < TAR_BLOCK_SIZE) {
+              continue;
+            }
+            headerOffset = 0;
+            if (headerBuf.every((b) => b === 0)) {
+              break outer;
+            }
+            verifyTarHeaderChecksum(headerBuf, tgzPath);
+            const typeflag = headerBuf[156];
+            const rawName = readTarString(headerBuf, 0, 100);
+            const magic = headerBuf.subarray(257, 262).toString("ascii");
+            const rawPrefix = magic === "ustar" ? readTarString(headerBuf, 345, 500) : "";
+            const basePath = rawPrefix ? `${rawPrefix}/${rawName}` : rawName;
+            const headerSize = parseTarSize(headerBuf.subarray(124, 136), tgzPath);
+            const isMetadataHeader = typeflag === 120 || typeflag === 76 || typeflag === 103;
+            const entryPath = isMetadataHeader ? basePath : gnuLongName ?? paxPath ?? basePath;
+            const entrySize = isMetadataHeader ? headerSize : paxSize ?? headerSize;
+            if (!isMetadataHeader) {
+              paxPath = void 0;
+              paxSize = void 0;
+              gnuLongName = void 0;
+            }
+            const padBytes = (TAR_BLOCK_SIZE - entrySize % TAR_BLOCK_SIZE) % TAR_BLOCK_SIZE;
+            const normalizedPath = entryPath.replace(/^(?:\.\/)+/, "");
+            if (typeflag === 120 || typeflag === 76) {
+              if (entrySize === 0) {
+                mode = "header";
+              } else if (entrySize <= MAX_TARBALL_METADATA_BYTES) {
+                mode = "collect";
+                collectTarget = typeflag === 120 ? "pax" : "gnuLongName";
+                collectedChunks = [];
+                remainingDataBytes = entrySize;
+                remainingPadBytes = padBytes;
+              } else {
+                mode = "skip";
+                remainingDataBytes = entrySize + padBytes;
+              }
+            } else if ((typeflag === 0 || typeflag === 48) && normalizedPath === "package/package.json") {
+              if (entrySize === 0 || entrySize > MAX_TARBALL_METADATA_BYTES) {
+                throw new Error(`Invalid package/package.json size (${entrySize} bytes) in tarball ${tgzPath}.`);
+              }
+              mode = "collect";
+              collectTarget = "packageJson";
+              collectedChunks = [];
+              remainingDataBytes = entrySize;
+              remainingPadBytes = padBytes;
+            } else {
+              const totalSkip = entrySize + padBytes;
+              if (totalSkip > 0) {
+                mode = "skip";
+                remainingDataBytes = totalSkip;
+              }
+            }
+          } else if (mode === "collect") {
+            const toRead = Math.min(remainingDataBytes, chunk.length - pos);
+            collectedChunks.push(Buffer.from(chunk.subarray(pos, pos + toRead)));
+            pos += toRead;
+            remainingDataBytes -= toRead;
+            if (remainingDataBytes === 0) {
+              const payload = Buffer.concat(collectedChunks);
+              const target = collectTarget;
+              collectedChunks = [];
+              collectTarget = null;
+              if (target === "packageJson") {
+                const parsed = JSON.parse(payload.toString("utf8"));
+                if (typeof parsed.name !== "string" || typeof parsed.version !== "string") {
+                  throw new Error(`Invalid package/package.json in tarball ${tgzPath}: expected string "name" and "version".`);
+                }
+                return { name: parsed.name, version: parsed.version };
+              }
+              if (target === "pax") {
+                const pax = parsePaxHeaders(payload);
+                if (pax.path !== void 0) {
+                  paxPath = pax.path;
+                }
+                if (pax.size !== void 0) {
+                  paxSize = pax.size;
+                }
+              } else if (target === "gnuLongName") {
+                gnuLongName = payload.toString("utf8").replace(/\0+$/, "");
+              }
+              if (remainingPadBytes > 0) {
+                mode = "skip";
+                remainingDataBytes = remainingPadBytes;
+                remainingPadBytes = 0;
+              } else {
+                mode = "header";
+              }
+            }
+          } else {
+            const toSkip = Math.min(remainingDataBytes, chunk.length - pos);
+            pos += toSkip;
+            remainingDataBytes -= toSkip;
+            if (remainingDataBytes === 0) {
+              mode = "header";
+            }
+          }
+        }
+      }
+  } finally {
+    fileStream.destroy();
+    gunzip.destroy();
+  }
+  throw new Error(`Tarball ${tgzPath} does not contain package/package.json.`);
+}
+function readTarString(buf, start, end) {
+  const slice = buf.subarray(start, end);
+  const nullIdx = slice.indexOf(0);
+  return slice.subarray(0, nullIdx === -1 ? slice.length : nullIdx).toString("utf8");
+}
+function verifyTarHeaderChecksum(header, tgzPath) {
+  const rawChecksum = readTarString(header, 148, 156).trim();
+  const expected = parseInt(rawChecksum, 8);
+  if (!Number.isFinite(expected)) {
+    throw new Error(`Invalid tar header checksum in tarball ${tgzPath}.`);
+  }
+  let unsignedSum = 0;
+  let signedSum = 0;
+  for (let i = 0; i < TAR_BLOCK_SIZE; i++) {
+    const byte = i >= 148 && i < 156 ? 32 : header[i];
+    unsignedSum += byte;
+    signedSum += byte < 128 ? byte : byte - 256;
+  }
+  if (unsignedSum !== expected && signedSum !== expected) {
+    throw new Error(`Corrupt tar header checksum in tarball ${tgzPath}.`);
+  }
+}
+function parseTarSize(field, tgzPath) {
+  if ((field[0] & 128) !== 0) {
+    if ((field[0] & 64) !== 0) {
+      throw new Error(`Negative tar entry size in tarball ${tgzPath}.`);
+    }
+    let size2 = field[0] & 127;
+    for (let i = 1; i < field.length; i++) {
+      size2 = size2 * 256 + field[i];
+      if (!Number.isSafeInteger(size2)) {
+        throw new Error(`Tar entry size overflow in tarball ${tgzPath}.`);
+      }
+    }
+    return size2;
+  }
+  const str = readTarString(field, 0, field.length).trim();
+  if (str === "") {
+    return 0;
+  }
+  const size = parseInt(str, 8);
+  if (!Number.isSafeInteger(size) || size < 0) {
+    throw new Error(`Invalid tar entry size "${str}" in tarball ${tgzPath}.`);
+  }
+  return size;
+}
+function parsePaxHeaders(payload) {
+  const result = {};
+  let offset = 0;
+  while (offset < payload.length) {
+    const spaceIdx = payload.indexOf(32, offset);
+    if (spaceIdx === -1) {
+      break;
+    }
+    const recordLen = parseInt(payload.subarray(offset, spaceIdx).toString("ascii"), 10);
+    if (!Number.isSafeInteger(recordLen) || recordLen <= 0 || offset + recordLen > payload.length) {
+      break;
+    }
+    const recordEnd = offset + recordLen;
+    const body = payload.subarray(spaceIdx + 1, payload[recordEnd - 1] === 10 ? recordEnd - 1 : recordEnd).toString("utf8");
+    const eqIdx = body.indexOf("=");
+    if (eqIdx !== -1) {
+      const key = body.slice(0, eqIdx);
+      const value = body.slice(eqIdx + 1);
+      if (key === "path") {
+        result.path = value;
+      } else if (key === "size") {
+        const parsedSize = Number(value);
+        if (Number.isSafeInteger(parsedSize) && parsedSize >= 0) {
+          result.size = parsedSize;
+        }
+      }
+    }
+    offset = recordEnd;
+  }
+  return result;
+}
+function redactSecret2(text, secret) {
+  if (!secret) {
+    return text;
+  }
+  return text.split(secret).join("[REDACTED]");
+}
 function readPackageJsonAtRef(git, ref) {
   const content = git.run(["show", `${ref}:package.json`]).stdout.trim();
   return JSON.parse(content);
@@ -43717,14 +44536,30 @@ var ReleaseRecoverCiPublishTool = class {
     this.options = options;
   }
   async run() {
-    const registry2 = this.options.publishRegistry ?? this.releaseConfig.publishRegistry;
-    const loginOk = await this._verifyNpmLoginState(registry2);
-    if (!loginOk) {
-      Log.error("  \u2718   NPM login verification failed. Aborting recovery.");
+    const rawExitGateProject = this.options.exitGateProject || this.releaseConfig.exitGate?.projectName;
+    let exitGateProject;
+    if (rawExitGateProject) {
+      try {
+        exitGateProject = assertValidExitGateProject(rawExitGateProject);
+      } catch (e) {
+        Log.error(`  \u2718   ${e instanceof Error ? e.message : e}`);
+        process.exitCode = 1;
+        return;
+      }
+    } else if (!this.options.dryRun) {
+      Log.error("OSS Exit Gate project name is not defined. Configure `release.exitGate.projectName` or pass `--exit-gate-project`.");
       process.exitCode = 1;
       return;
     }
-    const tempDir = fs6.mkdtempSync(path8.join(tmpdir3(), "ng-dev-publish-recovery-"));
+    if (!this.options.dryRun) {
+      const adcOk = await this._verifyGcloudAdcState();
+      if (!adcOk) {
+        Log.error("  \u2718   Google Cloud ADC authentication verification failed. Aborting recovery.");
+        process.exitCode = 1;
+        return;
+      }
+    }
+    const tempDir = fs6.mkdtempSync(path8.join(tmpdir4(), "ng-dev-publish-recovery-"));
     Log.debug(`Created temp directory: ${tempDir}`);
     try {
       Log.info(`Fetching workflow run details for run ID: ${this.runId}...`);
@@ -43740,10 +44575,13 @@ var ReleaseRecoverCiPublishTool = class {
         repo: this.githubConfig.name,
         run_id: this.runId
       });
-      const artifactName = "release-packages-tgz";
+      const artifactName = "release-packages";
       const artifact = artifactsData.artifacts.find((art) => art.name === artifactName);
       if (!artifact) {
         throw new Error(`Expected artifact "${artifactName}" not found in run ${this.runId}.`);
+      }
+      if (artifact.expired) {
+        throw new Error(`Artifact "${artifactName}" (ID: ${artifact.id}) in run ${this.runId} has expired and can no longer be downloaded.`);
       }
       Log.info(`Downloading artifact "${artifactName}" (ID: ${artifact.id})...`);
       const downloadResponse = await this.git.github.rest.actions.downloadArtifact({
@@ -43772,7 +44610,8 @@ var ReleaseRecoverCiPublishTool = class {
       const tool = new PublishCiTool({ github: this.githubConfig, release: this.releaseConfig }, this.git, this.git.baseDir, {
         builtPackagesDir: extractDir,
         expectedSha: run.head_sha,
-        useLocalNpmConfig: true,
+        exitGateProject,
+        useApplicationDefaultCredentials: true,
         dryRun: this.options.dryRun,
         skipTagging: true
       });
@@ -43792,29 +44631,21 @@ var ReleaseRecoverCiPublishTool = class {
       }
     }
   }
-  async _verifyNpmLoginState(registry2) {
-    const registryName = `NPM at the ${registry2 ?? "default NPM"} registry`;
-    if (registry2?.includes("wombat-dressing-room.appspot.com")) {
-      Log.info("Unable to determine NPM login state for Wombat proxy, requiring login now.");
-      try {
-        await NpmCommand.startInteractiveLogin(registry2);
-      } catch {
-        return false;
-      }
+  async _verifyGcloudAdcState() {
+    if (await ExitGateCommand.checkAdcAuthenticated()) {
+      Log.debug("Already authenticated with Google Cloud ADC.");
       return true;
     }
-    if (await NpmCommand.checkIsLoggedIn(registry2)) {
-      Log.debug(`Already logged into ${registryName}.`);
-      return true;
-    }
-    Log.warn(`  \u2718   Not currently logged into ${registryName}.`);
-    const shouldLogin = await Prompt.confirm({ message: "Would you like to log into NPM now?" });
+    Log.warn("  \u2718   Not currently authenticated with Google Cloud ADC.");
+    const shouldLogin = await Prompt.confirm({
+      message: "Would you like to authenticate with Google Cloud (gcloud auth application-default login) now?"
+    });
     if (shouldLogin) {
       try {
-        await NpmCommand.startInteractiveLogin(registry2);
+        await ExitGateCommand.startInteractiveAdcLogin();
         return true;
       } catch (e) {
-        Log.error("NPM login failed:", e);
+        Log.error("Google Cloud ADC authentication failed:", e);
         return false;
       }
     }
@@ -43832,9 +44663,9 @@ function builder27(argv) {
     type: "boolean",
     default: false,
     description: "Run the recovery process in dry-run mode (skips actual publishing)."
-  }).option("publish-registry", {
+  }).option("exit-gate-project", {
     type: "string",
-    description: "NPM registry URL to publish packages to (overrides config)."
+    description: "OSS Exit Gate project name (overrides release.exitGate.projectName)."
   });
 }
 async function handler27(args) {
@@ -43844,7 +44675,7 @@ async function handler27(args) {
   assertValidGithubConfig(config2);
   const tool = new ReleaseRecoverCiPublishTool(git, config2.release, config2.github, args.runId, {
     dryRun: args.dryRun,
-    publishRegistry: args.publishRegistry
+    exitGateProject: args.exitGateProject
   });
   await tool.run();
 }
@@ -43862,12 +44693,12 @@ function buildReleaseParser(localYargs) {
 
 // ng-dev/ts-circular-dependencies/index.js
 var import_fast_glob4 = __toESM(require_out4());
-import { existsSync as existsSync10, readFileSync as readFileSync13, writeFileSync as writeFileSync6 } from "fs";
-import { isAbsolute as isAbsolute2, relative as relative2, resolve as resolve9 } from "path";
+import { existsSync as existsSync10, readFileSync as readFileSync13, writeFileSync as writeFileSync7 } from "fs";
+import { isAbsolute as isAbsolute2, relative as relative2, resolve as resolve11 } from "path";
 
 // ng-dev/ts-circular-dependencies/analyzer.js
 import { readFileSync as readFileSync12 } from "fs";
-import { dirname as dirname5, join as join18, resolve as resolve7 } from "path";
+import { dirname as dirname5, join as join18, resolve as resolve9 } from "path";
 import ts3 from "typescript";
 
 // ng-dev/ts-circular-dependencies/file_system.js
@@ -43933,7 +44764,7 @@ var Analyzer = class {
     return result;
   }
   getSourceFile(filePath) {
-    const resolvedPath = resolve7(filePath);
+    const resolvedPath = resolve9(filePath);
     if (this._sourceFileCache.has(resolvedPath)) {
       return this._sourceFileCache.get(resolvedPath);
     }
@@ -43989,10 +44820,10 @@ var Analyzer = class {
 };
 
 // ng-dev/ts-circular-dependencies/config.js
-import { dirname as dirname6, extname, isAbsolute, resolve as resolve8 } from "path";
+import { dirname as dirname6, extname, isAbsolute, resolve as resolve10 } from "path";
 async function loadTestConfig(configPath) {
   const configBaseDir = dirname6(configPath);
-  const resolveRelativePath = (relativePath) => resolve8(configBaseDir, relativePath);
+  const resolveRelativePath = (relativePath) => resolve10(configBaseDir, relativePath);
   try {
     let config2;
     switch (extname(configPath)) {
@@ -44102,12 +44933,12 @@ function tsCircularDependenciesBuilder(localYargs) {
     description: "Path to the configuration file."
   }).option("warnings", { type: "boolean", description: "Prints all warnings." }).command("check", "Checks if the circular dependencies have changed.", (args) => args, async (argv) => {
     const { config: configArg, warnings } = argv;
-    const configPath = isAbsolute2(configArg) ? configArg : resolve9(configArg);
+    const configPath = isAbsolute2(configArg) ? configArg : resolve11(configArg);
     const config2 = await loadTestConfig(configPath);
     process.exit(main(false, config2, !!warnings));
   }).command("approve", "Approves the current circular dependencies.", (args) => args, async (argv) => {
     const { config: configArg, warnings } = argv;
-    const configPath = isAbsolute2(configArg) ? configArg : resolve9(configArg);
+    const configPath = isAbsolute2(configArg) ? configArg : resolve11(configArg);
     const config2 = await loadTestConfig(configPath);
     process.exit(main(true, config2, !!warnings));
   });
@@ -44149,7 +44980,7 @@ function main(approve, config2, printWarnings) {
     return 0;
   }
   if (approve) {
-    writeFileSync6(goldenFile, JSON.stringify(actual, null, 2));
+    writeFileSync7(goldenFile, JSON.stringify(actual, null, 2));
     Log.info(green("\u2714  Updated golden file."));
     return 0;
   }
@@ -44394,11 +45225,11 @@ function buildPerfParser(localYargs) {
 
 // ng-dev/config/validate/portability.js
 import { join as join20 } from "path";
-import { tmpdir as tmpdir4 } from "os";
+import { tmpdir as tmpdir5 } from "os";
 import { cp, mkdtemp, rm as rm2 } from "fs/promises";
 async function checkPortability() {
   Log.debug("Copying ng-dev configuration to isolated temp directory");
-  const tmpConfigDir = await mkdtemp(join20(tmpdir4(), "ng-dev-config-check-"));
+  const tmpConfigDir = await mkdtemp(join20(tmpdir5(), "ng-dev-config-check-"));
   const repoBaseDir = determineRepoBaseDirFromCwd();
   try {
     await cp(join20(repoBaseDir, ".ng-dev"), tmpConfigDir, { recursive: true });

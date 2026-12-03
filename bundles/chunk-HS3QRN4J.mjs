@@ -16,7 +16,7 @@ import {
   resolveSafeExecutable,
   sanitizeEnvironmentPath,
   yellow
-} from "./chunk-DRPSWF72.mjs";
+} from "./chunk-ZFIREXTK.mjs";
 import {
   __commonJS,
   __require,

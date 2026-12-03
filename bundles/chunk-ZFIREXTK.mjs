@@ -6149,6 +6149,11 @@ var ChildProcess = class {
       const env3 = sanitizeEnvironmentPath(options.env ?? process.env, getExcludedDirsForCwd(options.cwd));
       Log.debug(`Executing command: ${sanitize(commandText)}`);
       const childProcess = _spawn(command2, args, { ...options, env: env3, stdio: "inherit" });
+      childProcess.on("error", (err) => {
+        const sanitizedErr = sanitizeError(err);
+        Log.debug(`Command "${sanitize(commandText)}" failed with error: ${sanitizedErr.message}`);
+        reject(sanitizedErr);
+      });
       childProcess.on("close", (status) => status === 0 ? resolve5() : reject(status));
     });
   }
@@ -6188,7 +6193,10 @@ function processAsyncCmd(command2, options, childProcess) {
     let stderr = "";
     Log.debug(`Executing command: ${sanitize(command2)}`);
     childProcess.on("error", (err) => {
-      reject(err);
+      const sanitizedErr = sanitizeError(err);
+      const printFn = options.mode === "on-error" ? Log.error : Log.debug;
+      printFn(`Command "${sanitize(command2)}" failed with error: ${sanitizedErr.message}`);
+      reject(sanitizedErr);
     });
     if (options.input !== void 0) {
       assert(childProcess.stdin, "Cannot write process `input` if there is no pipe `stdin` channel.");
@@ -6214,8 +6222,10 @@ function processAsyncCmd(command2, options, childProcess) {
       const status = statusFromExitCodeAndSignal(exitCode, signal);
       const printFn = status !== 0 && options.mode === "on-error" ? Log.error : Log.debug;
       printFn(`Command "${sanitize(command2)}" completed with ${exitDescription}.`);
-      printFn(`Process output: 
+      if (!options.sensitiveOutput) {
+        printFn(`Process output: 
 ${sanitize(logOutput)}`);
+      }
       if (status === 0 || options.suppressErrorOnFailingExitCode) {
         resolve5({ stdout, stderr, status });
       } else {
@@ -6228,7 +6238,44 @@ function sanitize(value) {
   if (!value) {
     return "";
   }
-  return value.replace(/(https?:\/\/)([^@:/]*)(:[^@/]+)?@/g, "$1<TOKEN>@");
+  return value.replace(/(https?:\/\/)([^@:/]*)(:[^@/]+)?@/g, "$1<TOKEN>@").replace(/(Authorization\s*:\s*(?:Bearer|Basic)\s+)[^\s'"]+/gi, "$1<REDACTED>").replace(/(:_(?:authToken|password)=)[^\s'"]+/gi, "$1<REDACTED>").replace(/\bya29\.[A-Za-z0-9._-]+\b/g, "<REDACTED_TOKEN>").replace(/\bgh[pousr]_[A-Za-z0-9_]{36,255}\b/g, "<REDACTED_GITHUB_TOKEN>").replace(/\bgithub_pat_[A-Za-z0-9_]{22,255}\b/g, "<REDACTED_GITHUB_PAT>").replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g, "<REDACTED_JWT>");
+}
+function sanitizeError(err) {
+  if (!(err instanceof Error)) {
+    return new Error(sanitize(String(err)));
+  }
+  const sanitized = new Error(sanitize(err.message));
+  sanitized.name = err.name;
+  if (err.stack !== void 0) {
+    sanitized.stack = sanitize(err.stack);
+  }
+  const extra = err;
+  const target = sanitized;
+  if (extra.code !== void 0) {
+    target.code = extra.code;
+  }
+  if (extra.errno !== void 0) {
+    target.errno = extra.errno;
+  }
+  if (extra.syscall !== void 0) {
+    target.syscall = sanitize(extra.syscall);
+  }
+  if (extra.path !== void 0) {
+    target.path = sanitize(extra.path);
+  }
+  if (extra.cmd !== void 0) {
+    target.cmd = sanitize(extra.cmd);
+  }
+  if (Array.isArray(extra.spawnargs)) {
+    target.spawnargs = extra.spawnargs.map((arg) => sanitize(arg));
+  }
+  if (typeof extra.stdout === "string") {
+    target.stdout = sanitize(extra.stdout);
+  }
+  if (typeof extra.stderr === "string") {
+    target.stderr = sanitize(extra.stderr);
+  }
+  return sanitized;
 }
 
 // ng-dev/utils/repo-directory.js
@@ -6435,6 +6482,7 @@ async function readConfigFile(configPath, returnNullOnConfigNotFound = false) {
 }
 
 // ng-dev/release/config/index.js
+var EXIT_GATE_PROJECT_NAME_REGEX = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 function assertValidReleaseConfig(config) {
   const errors = [];
   if (config.release === void 0) {
@@ -6452,9 +6500,19 @@ function assertValidReleaseConfig(config) {
   if (config.release.representativeNpmPackage && config.release.npmPackages) {
     const representativePkgEntry = config.release.npmPackages.find((pkg) => pkg.name === config.release?.representativeNpmPackage);
     if (representativePkgEntry === void 0) {
-      errors.push(`Configured "representativeNpmPackage" (${representativePkgEntry}) does not match a package in "npmPackages".`);
+      errors.push(`Configured "representativeNpmPackage" (${config.release.representativeNpmPackage}) does not match a package in "npmPackages".`);
     } else if (representativePkgEntry.experimental) {
-      errors.push(`Configured "representativeNpmPackage" (${representativePkgEntry}) corresponds to an experimental package. The representative NPM package is expected to be a long-standing and non-experimental package of the project.`);
+      errors.push(`Configured "representativeNpmPackage" (${config.release.representativeNpmPackage}) corresponds to an experimental package. The representative NPM package is expected to be a long-standing and non-experimental package of the project.`);
+    }
+  }
+  if (config.release.exitGate !== void 0) {
+    if (typeof config.release.exitGate !== "object" || config.release.exitGate === null || Array.isArray(config.release.exitGate)) {
+      errors.push('Configured "exitGate" must be an object.');
+    } else if (typeof config.release.exitGate.projectName !== "string" || !EXIT_GATE_PROJECT_NAME_REGEX.test(config.release.exitGate.projectName)) {
+      errors.push('Configured "exitGate.projectName" must be a valid OSS Exit Gate project name (lowercase alphanumeric and hyphens, 1-63 chars).');
+    }
+    if (config.release.publishRegistry !== void 0) {
+      errors.push('Cannot configure both "exitGate" and "publishRegistry" in release configuration.');
     }
   }
   if (errors.length) {
@@ -6491,6 +6549,7 @@ export {
   ConfigValidationError,
   assertValidGithubConfig,
   assertValidCaretakerConfig,
+  EXIT_GATE_PROJECT_NAME_REGEX,
   assertValidReleaseConfig
 };
 /*! Bundled license information:

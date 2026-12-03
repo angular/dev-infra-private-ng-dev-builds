@@ -3,6 +3,7 @@ export interface CommonCmdOpts {
     input?: string;
     mode?: 'enabled' | 'silent' | 'on-error';
     suppressErrorOnFailingExitCode?: boolean;
+    sensitiveOutput?: boolean;
 }
 export interface SpawnSyncOptions extends CommonCmdOpts, Omit<_SpawnSyncOptions, 'stdio' | 'input'> {
 }
