@@ -19728,7 +19728,7 @@ function Collection() {
 }
 var before_after_hook_default = { Singular, Collection };
 
-// node_modules/.aspect_rules_js/@octokit+endpoint@11.0.5/node_modules/@octokit/endpoint/dist-bundle/index.js
+// node_modules/.aspect_rules_js/@octokit+endpoint@11.0.6/node_modules/@octokit/endpoint/dist-bundle/index.js
 var VERSION = "0.0.0-development";
 var userAgent = `octokit-endpoint.js/${VERSION} ${getUserAgent()}`;
 var DEFAULTS = {
@@ -19944,7 +19944,9 @@ function expand(template, context) {
         }
         expression.split(/,/g).forEach(function(variable) {
           var tmp = /([^:\*]*)(?::(\d+)|(\*))?/.exec(variable);
-          values.push(getValues(context, operator, tmp[1], tmp[2] || tmp[3]));
+          values.push(
+            ...getValues(context, operator, tmp[1], tmp[2] || tmp[3])
+          );
         });
         if (operator && operator !== "+") {
           var separator = ",";
@@ -20231,7 +20233,7 @@ function unescapeQuotedPairs(str, start, end) {
   return result + str.slice(start, end);
 }
 
-// node_modules/.aspect_rules_js/json-with-bigint@3.5.12/node_modules/json-with-bigint/json-with-bigint.js
+// node_modules/.aspect_rules_js/json-with-bigint@3.5.13/node_modules/json-with-bigint/json-with-bigint.js
 var intRegex = /^-?\d+$/;
 var noiseValue = /^-?\d+n+$/;
 var originalStringify = JSON.stringify;
@@ -20240,7 +20242,21 @@ var customFormat = /^-?\d+n$/;
 var bigIntsStringify = /([\[:])?"(-?\d+)n"($|\s*[,\}\]])/g;
 var noiseStringify = /([\[:])?("-?\d+n+)n("$|"\s*[,\}\]])/g;
 var isUnstringifiable = (val) => val === void 0 || typeof val === "function" || typeof val === "symbol";
-var isRawJSON = (val) => val !== null && typeof val === "object" && val.constructor && val.constructor.name === "RawJSON";
+var isRawJSON = (val) => typeof JSON.isRawJSON === "function" && JSON.isRawJSON(val);
+var decodeMarkedString = (value) => {
+  if (typeof value !== "string")
+    return value;
+  if (customFormat.test(value))
+    return BigInt(value.slice(0, -1));
+  if (noiseValue.test(value))
+    return value.slice(0, -1);
+  return value;
+};
+var applyUserReviver = (reviver, thisArg, key, value, context) => {
+  if (typeof reviver !== "function")
+    return value;
+  return reviver.call(thisArg, key, value, context);
+};
 var stringifyIteratively = (rootValue, replacer, spaceParam) => {
   let space = "";
   if (typeof spaceParam === "number") {
@@ -20250,21 +20266,12 @@ var stringifyIteratively = (rootValue, replacer, spaceParam) => {
   }
   const isFunctionReplacer = typeof replacer === "function";
   const propertyList = Array.isArray(replacer) ? new Set(replacer.map(String)) : null;
+  const supportsRawJSON = "rawJSON" in JSON;
   const prepareVal = (parent, key, val) => {
     const isObject = val !== null && typeof val === "object";
     const hasToJSON = isObject && typeof val.toJSON === "function";
     if (hasToJSON) {
       val = val.toJSON(key);
-    }
-    const isNoise = typeof val === "string" && noiseValue.test(val);
-    if (isNoise)
-      return val + "n";
-    const isBigInt = typeof val === "bigint";
-    if (isBigInt) {
-      const supportsRawJSON = "rawJSON" in JSON;
-      if (supportsRawJSON)
-        return JSON.rawJSON(val.toString());
-      return val.toString() + "n";
     }
     if (isFunctionReplacer) {
       val = replacer.call(parent, key, val);
@@ -20275,6 +20282,14 @@ var stringifyIteratively = (rootValue, replacer, spaceParam) => {
       if (isPrimitiveWrapper) {
         val = val.valueOf();
       }
+    }
+    if (!supportsRawJSON && typeof val === "string" && noiseValue.test(val)) {
+      return val + "n";
+    }
+    if (typeof val === "bigint") {
+      if (supportsRawJSON)
+        return JSON.rawJSON(val.toString());
+      return val.toString() + "n";
     }
     return val;
   };
@@ -20404,52 +20419,54 @@ var stringifyIteratively = (rootValue, replacer, spaceParam) => {
   }
   return chunks.join("");
 };
+var createStringifyReplacer = (replacer, mapBigInt, markNoise) => {
+  const isFunctionReplacer = typeof replacer === "function";
+  const propertyList = Array.isArray(replacer) ? new Set(replacer.map(String)) : null;
+  return function(key, val) {
+    const isTopLevel = key === "";
+    const isPlainHolderObject = typeof this === "object" && this !== null && !Array.isArray(this);
+    const isFilteredKey = !isTopLevel && propertyList !== null && isPlainHolderObject && !propertyList.has(String(key));
+    if (isFilteredKey)
+      return void 0;
+    if (isFunctionReplacer) {
+      val = replacer.call(this, key, val);
+    }
+    if (markNoise && typeof val === "string" && noiseValue.test(val)) {
+      return val + "n";
+    }
+    if (typeof val === "bigint") {
+      return mapBigInt(val);
+    }
+    return val;
+  };
+};
 var JSONStringify = (value, replacer, space) => {
   try {
     const supportsRawJSON = "rawJSON" in JSON;
     if (supportsRawJSON) {
       return originalStringify(
         value,
-        (key, val) => {
-          if (typeof val === "bigint")
-            return JSON.rawJSON(val.toString());
-          const hasFunctionReplacer = typeof replacer === "function";
-          if (hasFunctionReplacer)
-            return replacer(key, val);
-          const isKeyInArrayReplacer = Array.isArray(replacer) && replacer.includes(key);
-          if (isKeyInArrayReplacer)
-            return val;
-          return val;
-        },
+        createStringifyReplacer(
+          replacer,
+          (val) => JSON.rawJSON(val.toString()),
+          false
+        ),
         space
       );
     }
-    if (!value)
+    if (!value && typeof value !== "bigint") {
       return originalStringify(value, replacer, space);
+    }
     const convertedToCustomJSON = originalStringify(
       value,
-      (key, val) => {
-        const isNoise = typeof val === "string" && noiseValue.test(val);
-        if (isNoise)
-          return val.toString() + "n";
-        if (typeof val === "bigint")
-          return val.toString() + "n";
-        const hasFunctionReplacer = typeof replacer === "function";
-        if (hasFunctionReplacer)
-          return replacer(key, val);
-        const isKeyInArrayReplacer = Array.isArray(replacer) && replacer.includes(key);
-        if (isKeyInArrayReplacer)
-          return val;
-        return val;
-      },
+      createStringifyReplacer(replacer, (val) => val.toString() + "n", true),
       space
     );
     const processedJSON = convertedToCustomJSON.replace(
       bigIntsStringify,
       "$1$2$3"
     );
-    const denoisedJSON = processedJSON.replace(noiseStringify, "$1$2$3");
-    return denoisedJSON;
+    return processedJSON.replace(noiseStringify, "$1$2$3");
   } catch (error) {
     if (error instanceof RangeError) {
       const convertedJSON = stringifyIteratively(value, replacer, space);
@@ -20482,31 +20499,20 @@ var isContextSourceSupported = () => {
     return false;
   }
 };
-var convertMarkedBigIntsReviver = (key, value, context, userReviver) => {
-  const isCustomFormatBigInt = typeof value === "string" && customFormat.test(value);
-  if (isCustomFormatBigInt)
-    return BigInt(value.slice(0, -1));
-  const isNoiseValue = typeof value === "string" && noiseValue.test(value);
-  if (isNoiseValue)
-    return value.slice(0, -1);
-  const hasUserReviver = typeof userReviver === "function";
-  if (!hasUserReviver)
-    return value;
-  return userReviver(key, value, context);
+var convertMarkedBigIntsReviver = function(key, value, context, userReviver) {
+  value = decodeMarkedString(value);
+  return applyUserReviver(userReviver, this, key, value, context);
 };
 var JSONParseV2 = (text, reviver) => {
-  return JSON.parse(text, (key, value, context) => {
+  return JSON.parse(text, function(key, value, context) {
     const isNumber = typeof value === "number";
-    const isOutOfBounds = value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER;
-    const isBigNumber = isNumber && isOutOfBounds;
-    const isInt = context && intRegex.test(context.source);
-    const isBigInt = isBigNumber && isInt;
+    const isBigNumber = isNumber && (value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER);
+    const hasSource = context !== void 0 && typeof context.source === "string";
+    const isIntSource = hasSource && intRegex.test(context.source);
+    const isBigInt = isBigNumber && isIntSource;
     if (isBigInt)
-      return BigInt(context.source);
-    const hasCustomReviver = typeof reviver === "function";
-    if (!hasCustomReviver)
-      return value;
-    return reviver(key, value, context);
+      value = BigInt(context.source);
+    return applyUserReviver(reviver, this, key, value, context);
   });
 };
 var MAX_INT = Number.MAX_SAFE_INTEGER.toString();
@@ -20530,21 +20536,8 @@ var applyReviverIteratively = (parsed, userReviver) => {
       }
     } else {
       const { parent, key } = node;
-      let value = parent[key];
-      if (typeof value === "string") {
-        const isCustomFormatBigInt = customFormat.test(value);
-        if (isCustomFormatBigInt) {
-          value = BigInt(value.slice(0, -1));
-        } else {
-          const isNoise = noiseValue.test(value);
-          if (isNoise)
-            value = value.slice(0, -1);
-        }
-      }
-      const hasUserReviver = typeof userReviver === "function";
-      if (hasUserReviver) {
-        value = userReviver.call(parent, key, value);
-      }
+      let value = decodeMarkedString(parent[key]);
+      value = applyUserReviver(userReviver, parent, key, value);
       const isDeleted = value === void 0;
       if (isDeleted) {
         delete parent[key];
@@ -20574,16 +20567,21 @@ var serializeBigInts = (text) => {
   );
 };
 var JSONParse = (text, reviver) => {
-  if (!text)
+  if (typeof text !== "string" || !text)
     return originalParse(text, reviver);
   try {
     if (isContextSourceSupported())
       return JSONParseV2(text, reviver);
     const serializedData = serializeBigInts(text);
-    return originalParse(
-      serializedData,
-      (key, value, context) => convertMarkedBigIntsReviver(key, value, context, reviver)
-    );
+    return originalParse(serializedData, function(key, value, context) {
+      return convertMarkedBigIntsReviver.call(
+        this,
+        key,
+        value,
+        context,
+        reviver
+      );
+    });
   } catch (error) {
     if (error instanceof RangeError) {
       const serializedData = serializeBigInts(text);
@@ -20633,8 +20631,8 @@ var RequestError = class extends Error {
   }
 };
 
-// node_modules/.aspect_rules_js/@octokit+request@10.0.16/node_modules/@octokit/request/dist-bundle/index.js
-var VERSION2 = "10.0.16";
+// node_modules/.aspect_rules_js/@octokit+request@10.0.19/node_modules/@octokit/request/dist-bundle/index.js
+var VERSION2 = "10.0.19";
 var defaults_default = {
   headers: {
     "user-agent": `octokit-request.js/${VERSION2} ${getUserAgent()}`
@@ -20704,10 +20702,7 @@ async function fetchWrapper(requestOptions) {
   }
   const status = fetchResponse.status;
   const url = fetchResponse.url;
-  const responseHeaders = {};
-  for (const [key, value] of fetchResponse.headers) {
-    responseHeaders[key] = value;
-  }
+  const responseHeaders = Object.fromEntries(fetchResponse.headers);
   const octokitResponse = {
     url,
     status,
@@ -20777,7 +20772,7 @@ async function getResponseData(response) {
   }
 }
 function isJSONResponse(mimetype) {
-  return mimetype.type === "application/json" || mimetype.type === "application/scim+json";
+  return mimetype.type === "application/json" || mimetype.type === "application/graphql-response+json" || mimetype.type === "application/scim+json";
 }
 function toErrorMessage(data) {
   if (typeof data === "string") {
@@ -20789,9 +20784,9 @@ function toErrorMessage(data) {
   if (typeof data === "object" && data !== null && "message" in data) {
     const objectData = data;
     const suffix = "documentation_url" in objectData ? ` - ${objectData.documentation_url}` : "";
-    return Array.isArray(objectData.errors) ? `${objectData.message}: ${objectData.errors.map((v) => JSON.stringify(v)).join(", ")}${suffix}` : `${objectData.message}${suffix}`;
+    return Array.isArray(objectData.errors) ? `${objectData.message}: ${objectData.errors.map((v) => JSONStringify(v)).join(", ")}${suffix}` : `${objectData.message}${suffix}`;
   }
-  return `Unknown error: ${JSON.stringify(data)}`;
+  return `Unknown error: ${JSONStringify(data)}`;
 }
 function withDefaults2(oldEndpoint, newDefaults) {
   const endpoint2 = oldEndpoint.defaults(newDefaults);

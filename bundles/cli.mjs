@@ -47,7 +47,7 @@ import {
   resolveYarnScriptForProject,
   targetLabels,
   types
-} from "./chunk-HS3QRN4J.mjs";
+} from "./chunk-OXAY4EXK.mjs";
 import {
   ChildProcess,
   ConfigValidationError,
@@ -9615,7 +9615,7 @@ var range = (a, b, str) => {
   return result;
 };
 
-// node_modules/.aspect_rules_js/brace-expansion@5.0.13/node_modules/brace-expansion/dist/esm/index.js
+// node_modules/.aspect_rules_js/brace-expansion@5.1.2/node_modules/brace-expansion/dist/esm/index.js
 var escSlash = "\0SLASH" + Math.random().toFixed(16) + "\0";
 var escOpen = "\0OPEN" + Math.random().toFixed(16) + "\0";
 var escClose = "\0CLOSE" + Math.random().toFixed(16) + "\0";
@@ -9641,9 +9641,15 @@ function numeric(str) {
   return !isNaN(str) ? parseInt(str, 10) : str.charCodeAt(0);
 }
 function escapeBraces(str) {
+  if (str.indexOf("\\") === -1) {
+    return str;
+  }
   return str.replace(slashPattern, escSlash).replace(openPattern, escOpen).replace(closePattern, escClose).replace(commaPattern, escComma).replace(periodPattern, escPeriod);
 }
 function unescapeBraces(str) {
+  if (str.indexOf("\0") === -1) {
+    return str;
+  }
   return str.replace(escSlashPattern, "\\").replace(escOpenPattern, "{").replace(escClosePattern, "}").replace(escCommaPattern, ",").replace(escPeriodPattern, ".");
 }
 function pushAll(target, items) {
@@ -9805,7 +9811,7 @@ function expandSequence(body, isAlphaSequence, max, maxLength, budget) {
     incr *= -1;
     test = gte;
   }
-  const pad = n.some(isPadded);
+  const pad = isPadded(n[0]) || isPadded(n[1]);
   const cost = pad ? width : 1;
   let length = 0;
   for (let i = x; test(i, y) && N.length < max; i += incr) {
@@ -42877,7 +42883,7 @@ var actions = [
 // ng-dev/utils/version-check.js
 import * as path6 from "path";
 import * as fs4 from "fs";
-var localVersion = `0.0.0-037641a56890d517569e8f87bfb9b175b9c96097`;
+var localVersion = `0.0.0-bc81e7d4e16f5dc995259bc817db25bbfb4a8592`;
 var verified = false;
 async function ngDevVersionMiddleware() {
   if (verified) {
