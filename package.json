@@ -1,6 +1,6 @@
 {
   "name": "@angular/ng-dev",
-  "version": "0.0.0-d9844add96ee8e695df7872bca53abd3620ffdd8",
+  "version": "0.0.0-22e67e355260e7278d929d74fee49c5a9b5f69a3",
   "type": "module",
   "private": true,
   "bin": "./bundles/cli.mjs",
@@ -27,7 +27,7 @@
     "@octokit/plugin-rest-endpoint-methods": "18.0.0",
     "@octokit/request-error": "7.1.2",
     "@octokit/rest": "22.0.1",
-    "@octokit/types": "18.0.0",
+    "@octokit/types": "19.0.0",
     "@types/cli-progress": "3.11.6",
     "@types/ejs": "3.1.5",
     "@types/events": "3.0.3",
