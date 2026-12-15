@@ -42883,7 +42883,7 @@ var actions = [
 // ng-dev/utils/version-check.js
 import * as path6 from "path";
 import * as fs4 from "fs";
-var localVersion = `0.0.0-bc81e7d4e16f5dc995259bc817db25bbfb4a8592`;
+var localVersion = `0.0.0-d9844add96ee8e695df7872bca53abd3620ffdd8`;
 var verified = false;
 async function ngDevVersionMiddleware() {
   if (verified) {

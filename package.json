@@ -1,6 +1,6 @@
 {
   "name": "@angular/ng-dev",
-  "version": "0.0.0-bc81e7d4e16f5dc995259bc817db25bbfb4a8592",
+  "version": "0.0.0-d9844add96ee8e695df7872bca53abd3620ffdd8",
   "type": "module",
   "private": true,
   "bin": "./bundles/cli.mjs",
@@ -19,7 +19,7 @@
     "@google-cloud/spanner": "8.0.0",
     "@google/genai": "3.6.1",
     "@inquirer/prompts": "8.8.1",
-    "@inquirer/type": "4.3.1",
+    "@inquirer/type": "5.1.0",
     "@octokit/auth-app": "8.3.1",
     "@octokit/core": "7.0.8",
     "@octokit/graphql-schema": "16.0.0",
