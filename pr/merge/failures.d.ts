@@ -25,3 +25,9 @@ export declare class ForbiddenPullRequestFilesFatalError extends FatalMergeToolE
     forbiddenPaths: string[];
     constructor(forbiddenPaths: string[]);
 }
+export declare class MismatchedPullRequestBaseFatalError extends FatalMergeToolError {
+    constructor(baseSha: string, mergeBaseSha: string | null, githubTargetBranch: string);
+}
+export declare class RebasedTreeMismatchFatalError extends FatalMergeToolError {
+    constructor(headSha: string);
+}

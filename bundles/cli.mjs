@@ -37954,6 +37954,16 @@ var ForbiddenPullRequestFilesFatalError = class extends FatalMergeToolError {
     this.forbiddenPaths = forbiddenPaths;
   }
 };
+var MismatchedPullRequestBaseFatalError = class extends FatalMergeToolError {
+  constructor(baseSha, mergeBaseSha, githubTargetBranch) {
+    super(mergeBaseSha ? `The base commit determined for the pull request (${baseSha}) does not match the merge base with "${githubTargetBranch}" (${mergeBaseSha}). Please ask the author to rebase the pull request onto "${githubTargetBranch}".` : `Could not determine a unique merge base between the pull request and "${githubTargetBranch}" matching ${baseSha}. Please ask the author to rebase the pull request onto "${githubTargetBranch}".`);
+  }
+};
+var RebasedTreeMismatchFatalError = class extends FatalMergeToolError {
+  constructor(headSha) {
+    super(`Rebasing the pull request changed its content relative to the validated head commit (${headSha}). Please ask the author to rebase and squash any fixup commits locally before merging.`);
+  }
+};
 
 // ng-dev/pr/common/validation/validation-failure.js
 var PullRequestValidationFailure = class {
@@ -38519,7 +38529,7 @@ var MergeStrategy = class {
     }
     await this._assertMergeableOrThrow(pullRequest, targetBranches);
   }
-  assertTargetBranchAndCommitRange(pullRequest) {
+  assertTargetBranchAndCommitRange(pullRequest, options = {}) {
     const { githubTargetBranch, targetBranches, baseSha, revisionRange } = pullRequest;
     if (targetBranches.every((t) => t !== githubTargetBranch)) {
       throw new MismatchedTargetBranchFatalError(targetBranches);
@@ -38528,15 +38538,24 @@ var MergeStrategy = class {
     const localTargetBranch = this.getLocalTargetBranchName(githubTargetBranch);
     const mergeBaseResult = this.git.runGraceful([
       "merge-base",
+      "--all",
       localTargetBranch,
       TEMP_PR_HEAD_BRANCH
     ]);
-    const mergeBaseSha = mergeBaseResult.status === 0 ? mergeBaseResult.stdout.trim() : null;
+    const mergeBases = mergeBaseResult.status === 0 ? mergeBaseResult.stdout.trim().split(/\r?\n/).map((line) => line.trim()).filter(Boolean) : [];
+    const mergeBaseSha = mergeBases.length === 1 ? mergeBases[0] : null;
+    if (mergeBases.length > 1) {
+      throw new MismatchedPullRequestBaseFatalError(baseSha, null, githubTargetBranch);
+    }
+    if (mergeBaseSha !== null) {
+      if (mergeBaseSha !== baseSha) {
+        throw new MismatchedPullRequestBaseFatalError(baseSha, mergeBaseSha, githubTargetBranch);
+      }
+    } else if (options.requireMergeBase || !this.git.isShallowRepo()) {
+      throw new MismatchedPullRequestBaseFatalError(baseSha, null, githubTargetBranch);
+    }
     try {
       assertNoNodeModulesInCommitRange(this.git, revisionRange);
-      if (mergeBaseSha && mergeBaseSha !== baseSha) {
-        assertNoNodeModulesInCommitRange(this.git, `${mergeBaseSha}..${TEMP_PR_HEAD_BRANCH}`);
-      }
     } catch (e) {
       if (e instanceof ForbiddenPullRequestPathsError) {
         throw new ForbiddenPullRequestFilesFatalError(e.forbiddenPaths);
@@ -38688,9 +38707,16 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { dirname as dirname3, join as join8 } from "node:path";
 import { fileURLToPath as fileURLToPath3 } from "node:url";
 var AutosquashMergeStrategy = class extends MergeStrategy {
+  assertRebasedTreeMatchesHead(expectedTreeSha, headSha) {
+    const rebasedTreeSha = this.git.run(["rev-parse", `${TEMP_PR_HEAD_BRANCH}^{tree}`]).stdout.trim();
+    if (rebasedTreeSha !== expectedTreeSha) {
+      throw new RebasedTreeMismatchFatalError(headSha);
+    }
+  }
   async check(pullRequest) {
     this.assertTargetBranchAndCommitRange(pullRequest);
     const originalHeadSha = this.git.run(["rev-parse", TEMP_PR_HEAD_BRANCH]).stdout.trim();
+    const expectedTreeSha = this.git.run(["rev-parse", `${pullRequest.headSha}^{tree}`]).stdout.trim();
     const branchOrRevisionBeforeRebase = this.git.getCurrentBranchOrRevision();
     try {
       try {
@@ -38701,6 +38727,7 @@ var AutosquashMergeStrategy = class extends MergeStrategy {
         this.git.runGraceful(["rebase", "--abort"]);
         throw new MergeConflictsFatalError([]);
       }
+      this.assertRebasedTreeMatchesHead(expectedTreeSha, pullRequest.headSha);
       await this.checkMergeableIntoTargets(pullRequest);
     } finally {
       this.git.run(["update-ref", `refs/heads/${TEMP_PR_HEAD_BRANCH}`, originalHeadSha]);
@@ -38708,8 +38735,9 @@ var AutosquashMergeStrategy = class extends MergeStrategy {
     }
   }
   async merge(pullRequest) {
-    const { githubTargetBranch, targetBranches, revisionRange, needsCommitMessageFixup, baseSha, prNumber } = pullRequest;
-    this.assertTargetBranchAndCommitRange(pullRequest);
+    const { githubTargetBranch, targetBranches, revisionRange, needsCommitMessageFixup, baseSha, headSha, prNumber } = pullRequest;
+    this.assertTargetBranchAndCommitRange(pullRequest, { requireMergeBase: true });
+    const expectedTreeSha = this.git.run(["rev-parse", `${headSha}^{tree}`]).stdout.trim();
     const branchOrRevisionBeforeRebase = this.git.getCurrentBranchOrRevision();
     const rebaseEnv = needsCommitMessageFixup ? void 0 : { ...process.env, GIT_SEQUENCE_EDITOR: "true" };
     this.git.run(["rebase", "--interactive", "--autosquash", baseSha, TEMP_PR_HEAD_BRANCH], {
@@ -38717,6 +38745,7 @@ var AutosquashMergeStrategy = class extends MergeStrategy {
       env: rebaseEnv
     });
     this.git.run(["checkout", "-f", branchOrRevisionBeforeRebase]);
+    this.assertRebasedTreeMatchesHead(expectedTreeSha, headSha);
     this.git.run([
       "filter-branch",
       "-f",
@@ -38754,6 +38783,7 @@ var GithubApiMergeStrategy = class extends AutosquashMergeStrategy {
     this.config = config2;
   }
   async merge(pullRequest) {
+    this.assertTargetBranchAndCommitRange(pullRequest, { requireMergeBase: true });
     const { githubTargetBranch, prNumber, needsCommitMessageFixup, targetBranches, headSha } = pullRequest;
     const cherryPickTargetBranches = targetBranches.filter((b) => b !== githubTargetBranch);
     const commits = await this.getPullRequestCommits(pullRequest);
@@ -42967,7 +42997,7 @@ var actions = [
 // ng-dev/utils/version-check.js
 import * as path6 from "path";
 import * as fs4 from "fs";
-var localVersion = `0.0.0-fff372112f27d1ebfc106d4f3c012034829e473e`;
+var localVersion = `0.0.0-e06a4b5d27accc1c6a1c73501d8585b17ddf9b52`;
 var verified = false;
 async function ngDevVersionMiddleware() {
   if (verified) {

@@ -8,7 +8,9 @@ export declare abstract class MergeStrategy {
     abstract merge(pullRequest: PullRequest): Promise<void>;
     check(pullRequest: PullRequest): Promise<void>;
     protected checkMergeableIntoTargets(pullRequest: PullRequest): Promise<void>;
-    protected assertTargetBranchAndCommitRange(pullRequest: PullRequest): void;
+    protected assertTargetBranchAndCommitRange(pullRequest: PullRequest, options?: {
+        requireMergeBase?: boolean;
+    }): void;
     cleanup(pullRequest: PullRequest): Promise<void>;
     protected getLocalTargetBranchName(targetBranch: string): string;
     protected cherryPickIntoTargetBranches(revisionRange: string, targetBranches: string[], options?: {
