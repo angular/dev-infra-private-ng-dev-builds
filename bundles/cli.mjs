@@ -47,7 +47,7 @@ import {
   resolveYarnScriptForProject,
   targetLabels,
   types
-} from "./chunk-HZOJR4NS.mjs";
+} from "./chunk-WSEZQDSI.mjs";
 import {
   ChildProcess,
   ConfigValidationError,
@@ -9615,17 +9615,19 @@ var range = (a, b, str) => {
   return result;
 };
 
-// node_modules/.aspect_rules_js/brace-expansion@5.1.2/node_modules/brace-expansion/dist/esm/index.js
+// node_modules/.aspect_rules_js/brace-expansion@5.1.4/node_modules/brace-expansion/dist/esm/index.js
 var escSlash = "\0SLASH" + Math.random().toFixed(16) + "\0";
 var escOpen = "\0OPEN" + Math.random().toFixed(16) + "\0";
 var escClose = "\0CLOSE" + Math.random().toFixed(16) + "\0";
 var escComma = "\0COMMA" + Math.random().toFixed(16) + "\0";
 var escPeriod = "\0PERIOD" + Math.random().toFixed(16) + "\0";
+var escRewrittenClose = "\0RCLOS" + Math.random().toFixed(16) + "\0";
 var escSlashPattern = new RegExp(escSlash, "g");
 var escOpenPattern = new RegExp(escOpen, "g");
 var escClosePattern = new RegExp(escClose, "g");
 var escCommaPattern = new RegExp(escComma, "g");
 var escPeriodPattern = new RegExp(escPeriod, "g");
+var escRewrittenClosePattern = new RegExp(escRewrittenClose, "g");
 var slashPattern = /\\\\/g;
 var openPattern = /\\{/g;
 var closePattern = /\\}/g;
@@ -9650,7 +9652,7 @@ function unescapeBraces(str) {
   if (str.indexOf("\0") === -1) {
     return str;
   }
-  return str.replace(escSlashPattern, "\\").replace(escOpenPattern, "{").replace(escClosePattern, "}").replace(escCommaPattern, ",").replace(escPeriodPattern, ".");
+  return str.replace(escSlashPattern, "\\").replace(escOpenPattern, "{").replace(escClosePattern, "}").replace(escRewrittenClosePattern, "}").replace(escCommaPattern, ",").replace(escPeriodPattern, ".");
 }
 function pushAll(target, items) {
   for (let i = 0; i < items.length; i++) {
@@ -9713,6 +9715,47 @@ function commaSetFollows(str, budget) {
   }
   return false;
 }
+function hasTopLevelSeq(body) {
+  if (body.indexOf("..") === -1) {
+    return false;
+  }
+  let depth = 0;
+  for (let i = 0; i < body.length; i++) {
+    const c = body.charCodeAt(i);
+    if (c === 123) {
+      depth++;
+    } else if (c === 125) {
+      depth--;
+    } else if (depth === 0 && c === 46 && body.charCodeAt(i + 1) === 46 && i + 2 < body.length && !body.startsWith(escRewrittenClose, i + 2)) {
+      return true;
+    }
+  }
+  return false;
+}
+function runsPast(str, budget) {
+  const limit2 = Math.min(str.length, budget.remaining + 1);
+  let depth = 0;
+  let separated = false;
+  for (let i = 0; i < limit2; i++) {
+    const c = str.charCodeAt(i);
+    if (c === 123) {
+      depth++;
+    } else if (c === 125) {
+      if (depth > 0) {
+        depth--;
+      } else if (separated) {
+        budget.remaining -= i + 1;
+        return i;
+      }
+    } else if (depth === 0) {
+      if (c === 44 || c === 46 && str.charCodeAt(i + 1) === 46 && str.charCodeAt(i + 2) !== 125 && !str.startsWith(escRewrittenClose, i + 2)) {
+        separated = true;
+      }
+    }
+  }
+  budget.remaining -= str.length;
+  return -1;
+}
 function parseCommaParts(str, budget) {
   const parts = [];
   let carry = "";
@@ -9755,7 +9798,13 @@ function expand(str, options = {}) {
   if (str.slice(0, 2) === "{}") {
     str = "\\{\\}" + str.slice(2);
   }
-  return expand_(escapeBraces(str), max, maxLength, maxDepth, 0, maxRewrites, { remaining: maxSteps }, true).map(unescapeBraces);
+  const escaped = escapeBraces(str);
+  const budget = { remaining: maxSteps, rewrote: false };
+  const out = expand_(escaped, max, maxLength, maxDepth, 0, maxRewrites, budget, true);
+  if (escaped === str && !budget.rewrote) {
+    return out;
+  }
+  return out.map(unescapeBraces);
 }
 function embrace(str) {
   return "{" + str + "}";
@@ -9856,17 +9905,22 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, budget, isTo
   let dropEmpties = false;
   let firstGroup = true;
   let masked = str;
+  let noCommaSet = false;
+  let noRunsPast = false;
+  let pending = "";
   for (; ; ) {
     const m = balancedWithBudget(str, masked, budget);
     if (!m) {
-      return combine(acc, str, [""], max, maxLength, dropEmpties, budget);
+      const tail = pending + str;
+      return combine(acc, tail, [""], max, maxLength, dropEmpties, budget);
     }
     if (m.unmatched) {
       masked = maskUnmatchedOpens(masked, budget);
     }
-    const pre = m.pre;
+    const pre = pending + m.pre;
     const literal3 = () => combine(acc, pre + "{" + m.body + "}" + m.post, [""], max, maxLength, dropEmpties, budget);
-    if (/\$$/.test(pre)) {
+    if (/\$$/.test(m.pre)) {
+      pending = "";
       acc = combine(acc, pre + "{" + m.body + "}", [""], max, maxLength, dropEmpties && !m.post.length, budget);
       firstGroup = false;
       if (!m.post.length)
@@ -9880,15 +9934,43 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, budget, isTo
     const isSequence = isNumericSequence || isAlphaSequence;
     const isOptions = m.body.indexOf(",") >= 0;
     if (!isSequence && !isOptions) {
-      if (rewrites < maxRewrites && commaSetFollows(m.post, budget)) {
-        rewrites++;
-        str = m.pre + "{" + m.body + escClose + m.post;
-        masked = masked.slice(0, m.end) + escClose + masked.slice(m.end + 1);
-        isTop = true;
-        continue;
+      if (m.post.length && !hasTopLevelSeq(m.body)) {
+        if (!noCommaSet && rewrites < maxRewrites) {
+          if (commaSetFollows(m.post, budget)) {
+            rewrites++;
+            budget.rewrote = true;
+            str = m.pre + "{" + m.body + escRewrittenClose + m.post;
+            masked = masked.slice(0, m.end) + escRewrittenClose + masked.slice(m.end + 1);
+            isTop = true;
+            continue;
+          }
+          if (budget.remaining < 0) {
+            return literal3();
+          }
+          noCommaSet = true;
+        }
+        if (!noRunsPast) {
+          const past = runsPast(m.post, budget);
+          if (budget.remaining < 0) {
+            return literal3();
+          }
+          if (past >= 0) {
+            firstGroup = false;
+            pending = pre + "{" + m.body + "}" + m.post.slice(0, past + 1);
+            str = m.post.slice(past + 1);
+            masked = masked.slice(m.end + 1 + past + 1);
+            continue;
+          }
+          noRunsPast = true;
+        }
       }
-      return literal3();
+      firstGroup = false;
+      pending = pre + "{" + m.body + "}";
+      str = m.post;
+      masked = masked.slice(m.end + 1);
+      continue;
     }
+    pending = "";
     if (firstGroup) {
       dropEmpties = isTop && !isSequence;
       firstGroup = false;
@@ -42885,7 +42967,7 @@ var actions = [
 // ng-dev/utils/version-check.js
 import * as path6 from "path";
 import * as fs4 from "fs";
-var localVersion = `0.0.0-876eeabe25676d7a9ad7bfb25c9538fee4ccf102`;
+var localVersion = `0.0.0-fff372112f27d1ebfc106d4f3c012034829e473e`;
 var verified = false;
 async function ngDevVersionMiddleware() {
   if (verified) {
