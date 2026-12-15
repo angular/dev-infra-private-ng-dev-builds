@@ -7,7 +7,7 @@ import {
   createCommitObject,
   parseCommits,
   parseCommitsStream
-} from "./chunk-4JVJUM7F.mjs";
+} from "./chunk-5Q3NXCYI.mjs";
 import "./chunk-RZTNU4LP.mjs";
 export {
   CommitParser,

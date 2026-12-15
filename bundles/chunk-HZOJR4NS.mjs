@@ -16,7 +16,7 @@ import {
   resolveSafeExecutable,
   sanitizeEnvironmentPath,
   yellow
-} from "./chunk-ZFIREXTK.mjs";
+} from "./chunk-S6DI6XPP.mjs";
 import {
   __commonJS,
   __require,
@@ -24974,7 +24974,7 @@ function isNodeJSWrappedError(value, errorType) {
   return value instanceof errorType;
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/key.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/key.js
 var keybindings = ["emacs", "vim"];
 var keybindingLookup = new Set(keybindings);
 function isKeybinding(value) {
@@ -25004,7 +25004,7 @@ var isTabKey = (key) => key.name === "tab";
 var isNumberKey = (key) => "1234567890".includes(key.name);
 var isEnterKey = (key) => key.name === "enter" || key.name === "return";
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/errors.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/errors.js
 var AbortPromptError = class extends Error {
   name = "AbortPromptError";
   message = "Prompt was aborted";
@@ -25027,10 +25027,10 @@ var ValidationError = class extends Error {
   name = "ValidationError";
 };
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/use-state.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/use-state.js
 import { AsyncResource as AsyncResource2 } from "node:async_hooks";
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/hook-engine.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/hook-engine.js
 import { AsyncLocalStorage, AsyncResource } from "node:async_hooks";
 var nativeQueueMicrotask = globalThis.queueMicrotask;
 var hookStorage = new AsyncLocalStorage();
@@ -25159,7 +25159,7 @@ var effectScheduler = {
   }
 };
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/use-state.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/use-state.js
 function isFactory(value) {
   return typeof value === "function";
 }
@@ -25185,7 +25185,7 @@ function useState(defaultValue) {
   });
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/use-effect.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/use-effect.js
 function useEffect(cb, depArray) {
   withPointer((pointer) => {
     const oldDeps = pointer.get();
@@ -25197,7 +25197,7 @@ function useEffect(cb, depArray) {
   });
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/theme.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/theme.js
 import { styleText } from "node:util";
 
 // node_modules/.aspect_rules_js/@inquirer+figures@2.1.1/node_modules/@inquirer/figures/dist/index.js
@@ -25493,7 +25493,7 @@ var figures = shouldUseMain ? mainSymbols : fallbackSymbols;
 var dist_default = figures;
 var replacements = Object.entries(specialMainSymbols);
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/theme.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/theme.js
 var defaultTheme = {
   prefix: {
     idle: styleText("blue", "?"),
@@ -25511,7 +25511,8 @@ var defaultTheme = {
     defaultAnswer: (text) => styleText("dim", `(${text})`),
     help: (text) => styleText("dim", text),
     highlight: (text) => styleText("cyan", text),
-    key: (text) => styleText("cyan", styleText("bold", `<${text}>`))
+    key: (text) => styleText("cyan", styleText("bold", `<${text}>`)),
+    keysHelpTip: (keys) => keys.map(([key, action]) => `${styleText("bold", key)} ${styleText("dim", action)}`).join(styleText("dim", " \u2022 "))
   }
 };
 function getDefaultTheme() {
@@ -25521,7 +25522,7 @@ function getDefaultTheme() {
   };
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/make-theme.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/make-theme.js
 function isPlainObject3(value) {
   if (typeof value !== "object" || value === null)
     return false;
@@ -25551,7 +25552,7 @@ function makeTheme(...themes) {
   return deepMerge(...themesToMerge);
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/use-prefix.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/use-prefix.js
 function usePrefix({ status = "idle", theme }) {
   const [showLoader, setShowLoader] = useState(false);
   const [tick, setTick] = useState(0);
@@ -25582,7 +25583,7 @@ function usePrefix({ status = "idle", theme }) {
   return typeof prefix === "string" ? prefix : prefix[iconName] ?? prefix["idle"];
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/use-memo.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/use-memo.js
 function useMemo(fn, dependencies) {
   return withPointer((pointer) => {
     const prev = pointer.get();
@@ -25595,21 +25596,32 @@ function useMemo(fn, dependencies) {
   });
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/use-ref.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/use-ref.js
 function useRef(val) {
   return useState({ current: val })[0];
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/use-keypress.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/use-keypress.js
 function useKeypress(userHandler) {
   const signal = useRef(userHandler);
   signal.current = userHandler;
+  const [failure, setFailure] = useState(void 0);
+  if (failure)
+    throw failure.error;
   useEffect((rl) => {
     let ignore = false;
+    const fail = (error) => {
+      if (!ignore)
+        setFailure({ error });
+    };
     const handler2 = withUpdates((_input, event) => {
       if (ignore)
         return;
-      void signal.current(event, rl);
+      try {
+        Promise.resolve(signal.current(event, rl)).catch(fail);
+      } catch (error) {
+        fail(error);
+      }
     });
     rl.input.on("keypress", handler2);
     return () => {
@@ -25619,7 +25631,7 @@ function useKeypress(userHandler) {
   }, []);
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/utils.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/utils.js
 var import_cli_width = __toESM(require_cli_width());
 
 // node_modules/.aspect_rules_js/fast-string-truncated-width@3.0.3/node_modules/fast-string-truncated-width/dist/utils.js
@@ -25959,7 +25971,7 @@ function wrapAnsi(string, columns, options) {
   return String(string).normalize().split(CRLF_OR_LF).map((line) => exec(line, columns, options)).join("\n");
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/utils.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/utils.js
 function breakLines(content, width) {
   return wrapContent(content, width).text;
 }
@@ -25976,7 +25988,7 @@ function readlineWidth() {
   return (0, import_cli_width.default)({ defaultWidth: 80, output: readline().output });
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/pagination/use-pagination.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/pagination/use-pagination.js
 function usePointerPosition({ active, renderedItems, pageSize, loop }) {
   const state = useRef({
     lastPointer: active,
@@ -26065,11 +26077,11 @@ function usePagination({ items, active, renderItem, pageSize, loop = true }) {
   return pageBuffer.filter((line) => typeof line === "string").join("\n");
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/create-prompt.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/create-prompt.js
 import * as readline2 from "node:readline";
 import { AsyncResource as AsyncResource3 } from "node:async_hooks";
 
-// node_modules/.aspect_rules_js/@inquirer+type@4.3.1_@types+node@24.19.4/node_modules/@inquirer/type/dist/utils.js
+// node_modules/.aspect_rules_js/@inquirer+type@4.3.2_@types+node@24.19.5/node_modules/@inquirer/type/dist/utils.js
 function withResolver() {
   let resolve2;
   let reject;
@@ -26080,7 +26092,7 @@ function withResolver() {
   return { promise, resolve: resolve2, reject };
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/create-prompt.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/create-prompt.js
 var import_mute_stream = __toESM(require_lib2());
 
 // node_modules/.aspect_rules_js/signal-exit@4.1.0/node_modules/signal-exit/dist/mjs/signals.js
@@ -26334,10 +26346,10 @@ var {
   unload
 } = signalExitWrap(processOk(process3) ? new SignalExit(process3) : new SignalExitFallback());
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/screen-manager.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/screen-manager.js
 import { stripVTControlCharacters } from "node:util";
 
-// node_modules/.aspect_rules_js/@inquirer+ansi@2.1.1/node_modules/@inquirer/ansi/dist/index.js
+// node_modules/.aspect_rules_js/@inquirer+ansi@2.1.2/node_modules/@inquirer/ansi/dist/index.js
 var ESC2 = "\x1B[";
 var cursorLeft = ESC2 + "G";
 var cursorHide = ESC2 + "?25l";
@@ -26353,7 +26365,7 @@ var cursorTo = (x, y) => {
 var eraseLine = ESC2 + "2K";
 var eraseLines = (lines) => lines > 0 ? (eraseLine + cursorUp(1)).repeat(lines - 1) + eraseLine + cursorLeft : "";
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/screen-manager.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/screen-manager.js
 var height = (content) => content.split("\n").length;
 var lastLine = (content) => content.split("\n").pop() ?? "";
 var ScreenManager = class {
@@ -26417,7 +26429,7 @@ var ScreenManager = class {
   }
 };
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/create-prompt.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/create-prompt.js
 import path from "node:path";
 var nativeSetImmediate = globalThis.setImmediate;
 var nativeClearImmediate = globalThis.clearImmediate;
@@ -26539,7 +26551,7 @@ function createPrompt(view) {
   return prompt;
 }
 
-// node_modules/.aspect_rules_js/@inquirer+core@12.1.1_@types+node@24.19.4/node_modules/@inquirer/core/dist/lib/Separator.js
+// node_modules/.aspect_rules_js/@inquirer+core@12.1.2_@types+node@24.19.5/node_modules/@inquirer/core/dist/lib/Separator.js
 import { styleText as styleText2 } from "node:util";
 var Separator = class {
   separator = styleText2("dim", Array.from({ length: 15 }).join(dist_default.line));
@@ -26554,7 +26566,7 @@ var Separator = class {
   }
 };
 
-// node_modules/.aspect_rules_js/@inquirer+checkbox@5.3.1_@types+node@24.19.4/node_modules/@inquirer/checkbox/dist/index.js
+// node_modules/.aspect_rules_js/@inquirer+checkbox@5.3.2_@types+node@24.19.5/node_modules/@inquirer/checkbox/dist/index.js
 import { styleText as styleText3 } from "node:util";
 var checkboxTheme = {
   icon: {
@@ -26567,8 +26579,7 @@ var checkboxTheme = {
   style: {
     disabled: (text) => styleText3("dim", text),
     renderSelectedChoices: (selectedChoices) => selectedChoices.map((choice) => choice.short).join(", "),
-    description: (text) => styleText3("cyan", text),
-    keysHelpTip: (keys) => keys.map(([key, action]) => `${styleText3("bold", key)} ${styleText3("dim", action)}`).join(styleText3("dim", " \u2022 "))
+    description: (text) => styleText3("cyan", text)
   },
   i18n: { disabledError: "This option is disabled and cannot be toggled." }
 };
@@ -26755,7 +26766,7 @@ var dist_default4 = createPrompt((config, done) => {
   return `${lines}${cursorHide}`;
 });
 
-// node_modules/.aspect_rules_js/@inquirer+external-editor@3.1.1_@types+node@24.19.4/node_modules/@inquirer/external-editor/dist/index.js
+// node_modules/.aspect_rules_js/@inquirer+external-editor@3.1.2_@types+node@24.19.5/node_modules/@inquirer/external-editor/dist/index.js
 var import_chardet = __toESM(require_lib3());
 var import_iconv_lite = __toESM(require_lib4());
 import { spawn, spawnSync as spawnSync2 } from "node:child_process";
@@ -26764,7 +26775,7 @@ import path2 from "node:path";
 import os from "node:os";
 import { randomUUID } from "node:crypto";
 
-// node_modules/.aspect_rules_js/@inquirer+external-editor@3.1.1_@types+node@24.19.4/node_modules/@inquirer/external-editor/dist/errors.js
+// node_modules/.aspect_rules_js/@inquirer+external-editor@3.1.2_@types+node@24.19.5/node_modules/@inquirer/external-editor/dist/errors.js
 var CreateFileError = class extends Error {
   name = "CreateFileError";
   originalError;
@@ -26798,7 +26809,7 @@ var RemoveFileError = class extends Error {
   }
 };
 
-// node_modules/.aspect_rules_js/@inquirer+external-editor@3.1.1_@types+node@24.19.4/node_modules/@inquirer/external-editor/dist/parse-editor-command.js
+// node_modules/.aspect_rules_js/@inquirer+external-editor@3.1.2_@types+node@24.19.5/node_modules/@inquirer/external-editor/dist/parse-editor-command.js
 function parseEditorCommand(editor) {
   let bin;
   let rest;
@@ -26808,8 +26819,8 @@ function parseEditorCommand(editor) {
       bin = editor.slice(1);
       rest = "";
     } else {
-      bin = editor.substring(1, closeQuote);
-      rest = editor.substring(closeQuote + 1).trim();
+      bin = editor.slice(1, closeQuote);
+      rest = editor.slice(closeQuote + 1).trim();
     }
   } else {
     const firstSpace = editor.indexOf(" ");
@@ -26817,14 +26828,14 @@ function parseEditorCommand(editor) {
       bin = editor;
       rest = "";
     } else {
-      bin = editor.substring(0, firstSpace);
-      rest = editor.substring(firstSpace + 1).trim();
+      bin = editor.slice(0, firstSpace);
+      rest = editor.slice(firstSpace + 1).trim();
     }
   }
   return { bin, args: rest ? rest.split(/\s+/) : [] };
 }
 
-// node_modules/.aspect_rules_js/@inquirer+external-editor@3.1.1_@types+node@24.19.4/node_modules/@inquirer/external-editor/dist/index.js
+// node_modules/.aspect_rules_js/@inquirer+external-editor@3.1.2_@types+node@24.19.5/node_modules/@inquirer/external-editor/dist/index.js
 var editAsync = (text, callbackOrOptions, fileOptions) => {
   const callback = typeof callbackOrOptions === "function" ? callbackOrOptions : void 0;
   const options = typeof callbackOrOptions === "function" ? fileOptions : callbackOrOptions;
@@ -26833,7 +26844,7 @@ var editAsync = (text, callbackOrOptions, fileOptions) => {
 function sanitizeAffix(affix) {
   if (!affix)
     return "";
-  return affix.replace(/[^a-zA-Z0-9_.-]/g, "_");
+  return affix.replaceAll(/[^a-zA-Z0-9_.-]/g, "_");
 }
 var ExternalEditor = class {
   editor;
@@ -26893,7 +26904,7 @@ var ExternalEditor = class {
       this.cleanup();
     });
     if (callback) {
-      promise.then((text) => callback(void 0, text), (err) => callback(err instanceof Error ? err : new Error(String(err)), void 0));
+      promise.then((text) => callback(void 0, text), (error) => callback(error instanceof Error ? error : new Error(String(error)), void 0));
     }
     return promise;
   }
@@ -26918,7 +26929,7 @@ var ExternalEditor = class {
       const filename = `${prefix}${id}${postfix}`;
       this.tempFile = path2.join(this.tempDir, filename);
       const opt = { encoding: "utf8", flag: "wx" };
-      if (Object.prototype.hasOwnProperty.call(this.fileOptions, "mode")) {
+      if (Object.hasOwn(this.fileOptions, "mode")) {
         opt.mode = this.fileOptions.mode;
       }
       writeFileSync(this.tempFile, this.text, opt);
@@ -26947,7 +26958,7 @@ var ExternalEditor = class {
   }
 };
 
-// node_modules/.aspect_rules_js/@inquirer+editor@5.5.0_@types+node@24.19.4/node_modules/@inquirer/editor/dist/index.js
+// node_modules/.aspect_rules_js/@inquirer+editor@5.5.1_@types+node@24.19.5/node_modules/@inquirer/editor/dist/index.js
 var editorTheme = {
   validationFailureMode: "keep",
   style: {
@@ -27021,7 +27032,7 @@ var dist_default5 = createPrompt((config, done) => {
   return [[prefix, message, helpTip].filter(Boolean).join(" "), error];
 });
 
-// node_modules/.aspect_rules_js/@inquirer+confirm@6.4.1_@types+node@24.19.4/node_modules/@inquirer/confirm/dist/index.js
+// node_modules/.aspect_rules_js/@inquirer+confirm@6.4.2_@types+node@24.19.5/node_modules/@inquirer/confirm/dist/index.js
 import { styleText as styleText4 } from "node:util";
 var segmenter = new Intl.Segmenter();
 function keywordInitial(keyword) {
@@ -27118,7 +27129,7 @@ var dist_default6 = createPrompt((config, done) => {
   return [`${prefix} ${message}${defaultValue} ${formattedValue}`, error];
 });
 
-// node_modules/.aspect_rules_js/@inquirer+input@5.2.1_@types+node@24.19.4/node_modules/@inquirer/input/dist/index.js
+// node_modules/.aspect_rules_js/@inquirer+input@5.2.2_@types+node@24.19.5/node_modules/@inquirer/input/dist/index.js
 var inputTheme = {
   validationFailureMode: "keep"
 };
@@ -27180,6 +27191,7 @@ var dist_default7 = createPrompt((config, done) => {
   });
   useEffect((rl) => {
     if (prefill === "editable" && defaultValue) {
+      setDefaultValue("");
       rl.write(defaultValue);
       setValue(defaultValue);
     }
@@ -27205,7 +27217,7 @@ var dist_default7 = createPrompt((config, done) => {
   ];
 });
 
-// node_modules/.aspect_rules_js/@inquirer+number@4.3.1_@types+node@24.19.4/node_modules/@inquirer/number/dist/is-step-of.js
+// node_modules/.aspect_rules_js/@inquirer+number@4.3.2_@types+node@24.19.5/node_modules/@inquirer/number/dist/is-step-of.js
 function toDecimal(value) {
   const [coefficient = "", exponent = "0"] = value.toString().toLowerCase().split("e");
   const [integer = "", fraction = ""] = coefficient.split(".");
@@ -27229,7 +27241,7 @@ function isStepOf(value, step, min) {
   return (valueInteger - minInteger) % stepInteger === 0n;
 }
 
-// node_modules/.aspect_rules_js/@inquirer+number@4.3.1_@types+node@24.19.4/node_modules/@inquirer/number/dist/index.js
+// node_modules/.aspect_rules_js/@inquirer+number@4.3.2_@types+node@24.19.5/node_modules/@inquirer/number/dist/index.js
 var PLAIN_DECIMAL = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
 function validateNumber(value, { min, max, step }) {
   if (value == null || !Number.isFinite(value)) {
@@ -27309,7 +27321,7 @@ var dist_default8 = createPrompt((config, done) => {
   ];
 });
 
-// node_modules/.aspect_rules_js/@inquirer+expand@5.2.1_@types+node@24.19.4/node_modules/@inquirer/expand/dist/index.js
+// node_modules/.aspect_rules_js/@inquirer+expand@5.2.2_@types+node@24.19.5/node_modules/@inquirer/expand/dist/index.js
 import { styleText as styleText5 } from "node:util";
 function normalizeChoices2(choices) {
   return choices.map((choice) => {
@@ -27408,7 +27420,7 @@ var expand2 = createPrompt((config, done) => {
   ];
 });
 
-// node_modules/.aspect_rules_js/@inquirer+rawlist@5.4.1_@types+node@24.19.4/node_modules/@inquirer/rawlist/dist/index.js
+// node_modules/.aspect_rules_js/@inquirer+rawlist@5.4.2_@types+node@24.19.5/node_modules/@inquirer/rawlist/dist/index.js
 import { styleText as styleText6 } from "node:util";
 var numberRegex = /^\d+$/;
 var rawlistTheme = {
@@ -27474,7 +27486,7 @@ var dist_default9 = createPrompt((config, done) => {
     const first = choices.findIndex(isSelectableChoice);
     const last = choices.findLastIndex(isSelectableChoice);
     if (first === -1) {
-      throw new ValidationError("[select prompt] No selectable choices. All choices are disabled.");
+      throw new ValidationError("[rawlist prompt] No selectable choices. All choices are disabled.");
     }
     return { first, last };
   }, [choices]);
@@ -27546,12 +27558,10 @@ var dist_default9 = createPrompt((config, done) => {
   ];
 });
 
-// node_modules/.aspect_rules_js/@inquirer+password@5.3.1_@types+node@24.19.4/node_modules/@inquirer/password/dist/index.js
-import { styleText as styleText7 } from "node:util";
+// node_modules/.aspect_rules_js/@inquirer+password@5.3.2_@types+node@24.19.5/node_modules/@inquirer/password/dist/index.js
 var passwordTheme = {
   style: {
-    maskedText: "[input is masked]",
-    keysHelpTip: (keys) => keys.map(([key, action]) => `${styleText7("bold", key)} ${styleText7("dim", action)}`).join(styleText7("dim", " \u2022 "))
+    maskedText: "[input is masked]"
   }
 };
 var dist_default10 = createPrompt((config, done) => {
@@ -27611,15 +27621,14 @@ var dist_default10 = createPrompt((config, done) => {
   return [content, bottomContent];
 });
 
-// node_modules/.aspect_rules_js/@inquirer+search@4.4.1_@types+node@24.19.4/node_modules/@inquirer/search/dist/index.js
-import { styleText as styleText8 } from "node:util";
+// node_modules/.aspect_rules_js/@inquirer+search@4.4.2_@types+node@24.19.5/node_modules/@inquirer/search/dist/index.js
+import { styleText as styleText7 } from "node:util";
 var searchTheme = {
   icon: { cursor: dist_default.pointer },
   style: {
-    disabled: (text) => styleText8("dim", `- ${text}`),
-    searchTerm: (text) => styleText8("cyan", text),
-    description: (text) => styleText8("cyan", text),
-    keysHelpTip: (keys) => keys.map(([key, action]) => `${styleText8("bold", key)} ${styleText8("dim", action)}`).join(styleText8("dim", " \u2022 "))
+    disabled: (text) => styleText7("dim", `- ${text}`),
+    searchTerm: (text) => styleText7("cyan", text),
+    description: (text) => styleText7("cyan", text)
   }
 };
 function isSelectable2(item) {
@@ -27802,15 +27811,14 @@ var dist_default11 = createPrompt((config, done) => {
   return [header, body];
 });
 
-// node_modules/.aspect_rules_js/@inquirer+select@5.3.1_@types+node@24.19.4/node_modules/@inquirer/select/dist/index.js
-import { styleText as styleText9 } from "node:util";
+// node_modules/.aspect_rules_js/@inquirer+select@5.3.2_@types+node@24.19.5/node_modules/@inquirer/select/dist/index.js
+import { styleText as styleText8 } from "node:util";
 var numberLineRegex = /^\d+$/;
 var selectTheme = {
   icon: { cursor: dist_default.pointer },
   style: {
-    disabled: (text) => styleText9("dim", text),
-    description: (text) => styleText9("cyan", text),
-    keysHelpTip: (keys) => keys.map(([key, action]) => `${styleText9("bold", key)} ${styleText9("dim", action)}`).join(styleText9("dim", " \u2022 "))
+    disabled: (text) => styleText8("dim", text),
+    description: (text) => styleText8("cyan", text)
   },
   i18n: { disabledError: "This option is disabled and cannot be selected." },
   indexMode: "hidden"
@@ -27915,7 +27923,7 @@ var dist_default12 = createPrompt((config, done) => {
       }, 700);
     } else if (isBackspaceKey(key)) {
       rl.clearLine(0);
-    } else if (searchEnabled) {
+    } else if (searchEnabled && rl.line !== "") {
       const searchTerm = rl.line.toLowerCase();
       const matchIndex = items.findIndex((item) => {
         if (Separator.isSeparator(item) || !isSelectable3(item))
@@ -27928,6 +27936,8 @@ var dist_default12 = createPrompt((config, done) => {
       searchTimeoutRef.current = setTimeout(() => {
         rl.clearLine(0);
       }, 700);
+    } else {
+      rl.clearLine(0);
     }
   });
   useEffect(() => () => {

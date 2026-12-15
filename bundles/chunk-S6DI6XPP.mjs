@@ -413,7 +413,7 @@ var init_supports_color = __esm({
   }
 });
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/lib/platform-shims/esm.mjs
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/lib/platform-shims/esm.mjs
 import { notStrictEqual, strictEqual } from "assert";
 
 // node_modules/.aspect_rules_js/cliui@9.0.1/node_modules/cliui/build/lib/index.js
@@ -1203,7 +1203,7 @@ function sync_default(start, callback) {
   }
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/lib/platform-shims/esm.mjs
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/lib/platform-shims/esm.mjs
 import { inspect } from "util";
 import { fileURLToPath } from "url";
 
@@ -2192,10 +2192,10 @@ yargsParser.decamelize = decamelize;
 yargsParser.looksLikeNumber = looksLikeNumber;
 var lib_default = yargsParser;
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/lib/platform-shims/esm.mjs
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/lib/platform-shims/esm.mjs
 import { basename, dirname as dirname2, extname, relative, resolve as resolve4, join } from "path";
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/utils/process-argv.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/utils/process-argv.js
 function getProcessArgvBinIndex() {
   if (isBundledElectronApp())
     return 0;
@@ -2521,7 +2521,7 @@ var y18n2 = (opts) => {
 };
 var y18n_default = y18n2;
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/lib/platform-shims/esm.mjs
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/lib/platform-shims/esm.mjs
 var import_get_caller_file = __toESM(require_get_caller_file(), 1);
 import { createRequire as createRequire2 } from "node:module";
 import { readFileSync as readFileSync3, readdirSync as readdirSync2 } from "node:fs";
@@ -2575,7 +2575,7 @@ var esm_default = {
   })
 };
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/typings/common-types.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/typings/common-types.js
 function assertNotStrictEqual(actual, expected, shim3, message) {
   shim3.assert.notStrictEqual(actual, expected, message);
 }
@@ -2586,12 +2586,12 @@ function objectKeys(object) {
   return Object.keys(object);
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/utils/is-promise.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/utils/is-promise.js
 function isPromise(maybePromise) {
   return !!maybePromise && !!maybePromise.then && typeof maybePromise.then === "function";
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/yerror.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/yerror.js
 var YError = class _YError extends Error {
   constructor(msg) {
     super(msg || "yargs error");
@@ -2602,7 +2602,7 @@ var YError = class _YError extends Error {
   }
 };
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/parse-command.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/parse-command.js
 function parseCommand(cmd) {
   const extraSpacesStrippedCommand = cmd.replace(/\s{2,}/g, " ");
   const splitCommand = extraSpacesStrippedCommand.split(/\s+(?![^[]*]|[^<]*>)/);
@@ -2635,7 +2635,7 @@ function parseCommand(cmd) {
   return parsedCommand;
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/argsert.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/argsert.js
 var positionName = ["first", "second", "third", "fourth", "fifth", "sixth"];
 function argsert(arg1, arg2, arg3) {
   function parseArgs() {
@@ -2693,7 +2693,7 @@ function argumentTypeError(observedType, allowedTypes, position) {
   throw new YError(`Invalid ${positionName[position] || "manyith"} argument. Expected ${allowedTypes.join(" or ")} but received ${observedType}.`);
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/middleware.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/middleware.js
 var GlobalMiddleware = class {
   constructor(yargs) {
     this.globalMiddleware = [];
@@ -2775,7 +2775,7 @@ function applyMiddleware(argv, yargs, middlewares, beforeValidation) {
   }, argv);
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/utils/maybe-async-result.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/utils/maybe-async-result.js
 function maybeAsyncResult(getResult, resultHandler, errorHandler = (err) => {
   throw err;
 }) {
@@ -2790,7 +2790,7 @@ function isFunction(arg) {
   return typeof arg === "function";
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/command.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/command.js
 var DEFAULT_MARKER = /(^\*)|(^\$0)/;
 var CommandInstance = class {
   constructor(usage2, validation2, globalMiddleware, shim3) {
@@ -3211,7 +3211,7 @@ function isCommandHandlerDefinition(cmd) {
   return typeof cmd === "object" && !Array.isArray(cmd);
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/utils/obj-filter.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/utils/obj-filter.js
 function objFilter(original = {}, filter = () => true) {
   const obj = {};
   objectKeys(original).forEach((key) => {
@@ -3222,7 +3222,7 @@ function objFilter(original = {}, filter = () => true) {
   return obj;
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/utils/set-blocking.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/utils/set-blocking.js
 function setBlocking(blocking) {
   if (typeof process === "undefined")
     return;
@@ -3234,7 +3234,7 @@ function setBlocking(blocking) {
   });
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/usage.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/usage.js
 function isBoolean(fail) {
   return typeof fail === "boolean";
 }
@@ -3760,7 +3760,7 @@ function getText(text) {
   return isIndentedText(text) ? text.text : text;
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/completion-templates.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/completion-templates.js
 var completionShTemplate = `###-begin-{{app_name}}-completions-###
 #
 # yargs command completion script
@@ -3829,7 +3829,7 @@ complete -f -c {{app_name}} -a '({{app_path}} --get-yargs-completions (commandli
 ###-end-{{app_name}}-completions-###
 `;
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/completion.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/completion.js
 var Completion = class {
   constructor(yargs, usage2, command2, shim3) {
     var _a2, _b2, _c2, _d, _e;
@@ -3887,10 +3887,12 @@ var Completion = class {
       const options = this.yargs.getOptions();
       const positionalKeys = this.yargs.getGroups()[this.usage.getPositionalGroupName()] || [];
       Object.keys(options.key).forEach((key) => {
-        const negable = !!options.configuration["boolean-negation"] && options.boolean.includes(key);
+        const booleanNegation = options.configuration["boolean-negation"];
+        const canNegate = booleanNegation !== false && options.boolean.includes(key);
+        const completeNegated = canNegate && (booleanNegation === true || current.startsWith("--no-"));
         const isPositionalKey = positionalKeys.includes(key);
-        if (!isPositionalKey && !options.hiddenOptions.includes(key) && !this.argsContainKey(args, key, negable)) {
-          this.completeOptionKey(key, completions, current, negable && !!options.default[key]);
+        if (!isPositionalKey && !options.hiddenOptions.includes(key) && !this.argsContainKey(args, key, canNegate)) {
+          this.completeOptionKey(key, completions, current, completeNegated);
         }
       });
     }
@@ -3995,7 +3997,9 @@ var Completion = class {
     const startsByTwoDashes = (s) => /^--/.test(s);
     const isShortOption = (s) => /^[^0-9]$/.test(s);
     const dashes = !startsByTwoDashes(current) && isShortOption(key) ? "-" : "--";
-    completions.push(dashes + keyWithDesc);
+    if (!current.startsWith("--no-")) {
+      completions.push(dashes + keyWithDesc);
+    }
     if (negable) {
       completions.push(dashes + "no-" + keyWithDesc);
     }
@@ -4065,7 +4069,7 @@ function isFallbackCompletionFunction(completionFunction) {
   return completionFunction.length > 3;
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/utils/levenshtein.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/utils/levenshtein.js
 function levenshtein(a, b) {
   if (a.length === 0)
     return b.length;
@@ -4096,7 +4100,7 @@ function levenshtein(a, b) {
   return matrix[b.length][a.length];
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/validation.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/validation.js
 var specialKeys = ["$0", "--", "_"];
 function validation(yargs, usage2, shim3) {
   const __ = shim3.y18n.__;
@@ -4109,13 +4113,13 @@ function validation(yargs, usage2, shim3) {
     if (demandedCommands._ && (_s < demandedCommands._.min || _s > demandedCommands._.max)) {
       if (_s < demandedCommands._.min) {
         if (demandedCommands._.minMsg !== void 0) {
-          usage2.fail(demandedCommands._.minMsg ? demandedCommands._.minMsg.replace(/\$0/g, _s.toString()).replace(/\$1/, demandedCommands._.min.toString()) : null);
+          usage2.fail(demandedCommands._.minMsg ? demandedCommands._.minMsg.replace(/\$0/g, _s.toString()).replace(/\$1/g, demandedCommands._.min.toString()) : null);
         } else {
           usage2.fail(__n("Not enough non-option arguments: got %s, need at least %s", "Not enough non-option arguments: got %s, need at least %s", _s, _s.toString(), demandedCommands._.min.toString()));
         }
       } else if (_s > demandedCommands._.max) {
         if (demandedCommands._.maxMsg !== void 0) {
-          usage2.fail(demandedCommands._.maxMsg ? demandedCommands._.maxMsg.replace(/\$0/g, _s.toString()).replace(/\$1/, demandedCommands._.max.toString()) : null);
+          usage2.fail(demandedCommands._.maxMsg ? demandedCommands._.maxMsg.replace(/\$0/g, _s.toString()).replace(/\$1/g, demandedCommands._.max.toString()) : null);
         } else {
           usage2.fail(__n("Too many non-option arguments: got %s, maximum of %s", "Too many non-option arguments: got %s, maximum of %s", _s, _s.toString(), demandedCommands._.max.toString()));
         }
@@ -4365,7 +4369,7 @@ ${customMsgs.join("\n")}` : "";
   return self;
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/utils/apply-extends.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/utils/apply-extends.js
 var previouslyVisitedConfigs = [];
 var shim2;
 function applyExtends(config, cwd, mergeExtends, _shim) {
@@ -4374,7 +4378,7 @@ function applyExtends(config, cwd, mergeExtends, _shim) {
   if (Object.prototype.hasOwnProperty.call(config, "extends")) {
     if (typeof config.extends !== "string")
       return defaultConfig;
-    const isPath = /\.json|\..*rc$/.test(config.extends);
+    const isPath = /(\.json|\.[^./\\]*rc)$/.test(config.extends);
     let pathToDefault = null;
     if (!isPath) {
       try {
@@ -4420,7 +4424,7 @@ function mergeDeep(config1, config2) {
   return target;
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/build/lib/yargs-factory.js
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/build/lib/yargs-factory.js
 var __classPrivateFieldSet = function(receiver, state, value, kind, f) {
   if (kind === "m")
     throw new TypeError("Private method is not writable");
@@ -4596,8 +4600,10 @@ var YargsInstance = class {
   }
   addShowHiddenOpt(opt, msg) {
     argsert("[string|boolean] [string]", [opt, msg], arguments.length);
-    if (opt === false && msg === void 0)
+    if (opt === false && msg === void 0) {
+      __classPrivateFieldGet(this, _YargsInstance_options, "f").showHiddenOpt = "";
       return this;
+    }
     const showHiddenOpt = typeof opt === "string" ? opt : __classPrivateFieldGet(this, _YargsInstance_defaultShowHiddenOpt, "f");
     this.boolean(showHiddenOpt);
     this.describe(showHiddenOpt, msg || __classPrivateFieldGet(this, _YargsInstance_usage, "f").deferY18nLookup("Show hidden options"));
@@ -5538,7 +5544,8 @@ var YargsInstance = class {
   }
   [kPopulateParserHintArrayDictionary](builder, type, key, value) {
     this[kPopulateParserHintDictionary](builder, type, key, value, (type2, key2, value2) => {
-      __classPrivateFieldGet(this, _YargsInstance_options, "f")[type2][key2] = (__classPrivateFieldGet(this, _YargsInstance_options, "f")[type2][key2] || []).concat(value2);
+      const merged = (__classPrivateFieldGet(this, _YargsInstance_options, "f")[type2][key2] || []).concat(value2);
+      __classPrivateFieldGet(this, _YargsInstance_options, "f")[type2][key2] = type2 === "choices" ? [...new Set(merged)] : merged;
     });
   }
   [kPopulateParserHintDictionary](builder, type, key, value, singleKeyHandler) {
@@ -5924,7 +5931,7 @@ function isYargsInstance(y) {
   return !!y && typeof y.getInternalMethods === "function";
 }
 
-// node_modules/.aspect_rules_js/yargs@18.2.0/node_modules/yargs/index.mjs
+// node_modules/.aspect_rules_js/yargs@18.2.1/node_modules/yargs/index.mjs
 var Yargs = YargsFactory(esm_default);
 var yargs_default = Yargs;
 
